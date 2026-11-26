@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>សំនៀងខ្មែរ • Khmer Musical Instruments Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Noto Sans Khmer"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '"Noto Sans Khmer"', 'sans-serif'],
+          },
+          colors: {
+            royalGold: '#D4AF37',
+            royalGoldLight: '#F4D878',
+            templeBronze: '#8C6239',
+            lacquerCrimson: '#6E121E',
+            lacquerDeep: '#3A0810',
+            jadeTeal: '#0F5C5E',
+            jadeLight: '#1E8E90',
+            templeNight: '#12090C',
+            templeSurface: '#1D0F14',
+            templeCard: '#28151D',
+            parchment: '#FBF4E4',
+          },
+          boxShadow: {
+            goldGlow: '0 0 24px rgba(212, 175, 55, 0.28)',
+            jadeGlow: '0 0 20px rgba(30, 142, 144, 0.32)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #12090c;
+      color: #fbf4e4;
+      font-family: 'Noto Sans Khmer', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    header {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    button,
+    select,
+    input[type="range"] {
+      touch-action: manipulation;
+    }
+
+    /* Larger minimum touch targets and crisp legibility on iPhone & iPad */
+    @media (max-width: 767px) {
+      .inst-tab {
+        min-height: 76px;
+        padding: 0.75rem !important;
+      }
+      .learn-pad {
+        min-height: 68px;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1199px) {
+      #instrument-stage {
+        min-height: 410px;
+      }
+    }
+
+    .angkor-pattern-bg {
+      background-color: #12090c;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(30, 142, 144, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(110, 18, 30, 0.24) 0%, transparent 55%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 175, 55, 0.03) 0px,
+          rgba(212, 175, 55, 0.03) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+    }
+
+    .kbach-border {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow:
+        inset 0 0 0 1px rgba(212, 175, 55, 0.12),
+        0 10px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .kbach-divider {
+      height: 10px;
+      background-image: radial-gradient(circle, #d4af37 2px, transparent 2.5px);
+      background-size: 16px 10px;
+      opacity: 0.55;
+    }
+
+    .pad-active {
+      transform: translateY(4px) scale(0.985) !important;
+      filter: brightness(1.28);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.65) !important;
+    }
+
+    .target-note-glow {
+      animation: targetPulse 1.05s infinite ease-in-out;
+      box-shadow: 0 0 0 3px #2dd4bf, 0 0 24px rgba(45, 212, 191, 0.7) !important;
+    }
+
+    @keyframes targetPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #180b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+  </style>
+</head>
+<body class="angkor-pattern-bg min-h-screen flex flex-col">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#12090c]/92 border-b border-royalGold/30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royalGold via-amber-500 to-lacquerCrimson p-[2px] shadow-goldGlow flex-shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-templeSurface flex items-center justify-center">
+            <svg class="w-6 h-6 text-royalGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3L8.5 9H15.5L12 3Z" fill="currentColor" opacity="0.35"/>
+              <path d="M7 9L4.5 14H19.5L17 9H7Z"/>
+              <path d="M3 14L2 19H22L21 14H3Z"/>
+              <circle cx="12" cy="16.5" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-wide text-royalGoldLight">
+              សំនៀងខ្មែរ
+            </h1>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-lacquerCrimson/80 text-parchment border border-royalGold/30">
+              20 Songs • 6 Instruments
+            </span>
+          </div>
+          <p class="text-xs text-parchment/75 hidden sm:block">
+            ឧបករណ៍ភ្លេងខ្មែរ • Touch &amp; Keyboard Studio + Multi-Track Song Learning
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Tabs -->
+      <nav aria-label="Main sections" class="flex items-center gap-1.5 sm:gap-2 bg-templeSurface/90 p-1 rounded-2xl border border-royalGold/25 w-full sm:w-auto justify-center">
+        <button id="nav-studio" type="button" onclick="switchSection('studio')"
+          class="nav-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-royalGold to-amber-500 text-templeNight shadow">
+          🎹 ស្ទូឌីយោ • Studio
+        </button>
+        <button id="nav-learn" type="button" onclick="switchSection('learn')"
+          class="nav-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-parchment/85 hover:text-royalGoldLight hover:bg-white/5 transition-all">
+          🎶 រៀន ២០ បទ • 20 Songs
+        </button>
+        <button id="nav-guide" type="button" onclick="switchSection('guide')"
+          class="nav-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-parchment/85 hover:text-royalGoldLight hover:bg-white/5 transition-all">
+          🏛️ វប្បធម៌ • Guide
+        </button>
+      </nav>
+
+      <!-- Audio Status Button -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0">
+        <button id="audio-unlock-btn" type="button" onclick="ensureAudioContext(true)"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-jadeTeal/40 hover:bg-jadeTeal/60 text-teal-200 border border-teal-400/40 transition flex items-center gap-1.5">
+          <span id="audio-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="audio-status-text">ចុចបើកសំឡេង • Audio Ready</span>
+        </button>
+      </div>
+    </div>
+    <div class="kbach-divider"></div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="message-banner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl bg-templeCard/95 border border-royalGold text-parchment shadow-2xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 backdrop-blur-md">
+    <span id="message-banner-text"></span>
+    <button type="button" onclick="hideBanner()" class="text-royalGold hover:text-white font-bold px-2 py-0.5 rounded-lg">✕</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== SECTION 1: STUDIO ==================== -->
+    <section id="section-studio" class="space-y-5">
+
+      <!-- Instrument Selector & Controls -->
+      <div class="kbach-border rounded-3xl bg-templeSurface/90 p-3 sm:p-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-royalGoldLight">
+              ជ្រើសរើសឧបករណ៍ភ្លេង • Select Khmer Instrument (6 Tools)
+            </h2>
+            <p class="text-xs text-parchment/70">
+              ប៉ះ ឬអូសម្រាមដៃលើឧបករណ៍ ឬប្រើគ្រាប់ចុច (A–L / 1–5 / Q–E) • Touch, Drag Glissando &amp; Keyboard
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-templeNight/80 px-3 py-2 rounded-2xl border border-royalGold/20">
+            <div class="flex items-center gap-1.5">
+              <label for="octave-select" class="text-xs text-parchment/80 font-medium">កម្រិតសំឡេង:</label>
+              <select id="octave-select" onchange="updateOctave(this.value)"
+                class="bg-templeCard text-royalGoldLight text-xs font-bold px-2.5 py-1.5 rounded-xl border border-royalGold/30 focus:outline-none">
+                <option value="-1">ទាប • Low (-1)</option>
+                <option value="0" selected>ធម្មតា • Standard (0)</option>
+                <option value="1">ខ្ពស់ • High (+1)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <label for="master-volume" class="text-xs text-parchment/80 font-medium">កម្លាំងសំឡេង:</label>
+              <input id="master-volume" type="range" min="0" max="100" value="82" oninput="updateMasterVolume(this.value)"
+                class="w-20 sm:w-24 accent-amber-400 cursor-pointer" />
+              <span id="volume-label" class="text-xs font-mono text-royalGold w-8 text-right">82%</span>
+            </div>
+
+            <button id="toggle-labels-btn" type="button" onclick="toggleLabels()"
+              class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-parchment border border-white/15 transition">
+              🏷️ ស្លាកសំឡេង: បើក
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Instrument Tabs (Including Khloy ខ្លុយ) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <button type="button" id="inst-tab-roneat" onclick="selectInstrument('roneat')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-gradient-to-br from-lacquerCrimson/90 to-templeCard border-royalGold shadow-goldGlow">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🪵</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-royalGold/20 text-royalGoldLight font-bold">Xylophone</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-royalGoldLight">រនាតឯក</div>
+            <div class="text-xs text-parchment/80">Roneat Ek</div>
+          </button>
+
+          <button type="button" id="inst-tab-khim" onclick="selectInstrument('khim')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">✨</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-royalGold/20 text-royalGoldLight font-bold">Dulcimer</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-parchment">ឃឹម</div>
+            <div class="text-xs text-parchment/70">Khim</div>
+          </button>
+
+          <button type="button" id="inst-tab-khloy" onclick="selectInstrument('khloy')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🪈</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-jadeTeal/35 text-teal-200 font-bold">Bamboo Flute</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-parchment">ខ្លុយ</div>
+            <div class="text-xs text-parchment/70">Khloy</div>
+          </button>
+
+          <button type="button" id="inst-tab-tro" onclick="selectInstrument('tro')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🎻</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-lacquerCrimson/40 text-rose-200 font-bold">Fiddle</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-parchment">ទ្រសោ / ទ្រឆេ</div>
+            <div class="text-xs text-parchment/70">Tro Sau &amp; Che</div>
+          </button>
+
+          <button type="button" id="inst-tab-skor" onclick="selectInstrument('skor')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🥁</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-lacquerCrimson/40 text-rose-200 font-bold">Drums</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-parchment">ស្គរធំ / ស្គរយោល</div>
+            <div class="text-xs text-parchment/70">Skor Thom &amp; Yol</div>
+          </button>
+
+          <button type="button" id="inst-tab-chhing" onclick="selectInstrument('chhing')"
+            class="inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🔔</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-jadeTeal/35 text-teal-200 font-bold">Cymbals</span>
+            </div>
+            <div class="mt-1.5 font-extrabold text-sm text-parchment">ឈិង</div>
+            <div class="text-xs text-parchment/70">Chhing</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry & Live Waveform Visualizer -->
+      <div class="kbach-border rounded-3xl bg-templeSurface/90 p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-4 space-y-1">
+          <div class="text-xs uppercase tracking-wider text-royalGold font-bold">កំពុងលេង • Active Resonance</div>
+          <div id="live-note-display" class="text-xl sm:text-2xl font-extrabold text-parchment flex flex-wrap items-center gap-2">
+            <span>រនាតឯក • Roneat Ek</span>
+          </div>
+          <p id="live-technique-hint" class="text-xs text-parchment/75">
+            ប៉ះបន្ទះឈើ ឬចុច A S D F G H J K L • Wood &amp; bamboo bars with warm overtone
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 relative h-24 sm:h-28 rounded-2xl bg-templeNight border border-royalGold/25 overflow-hidden">
+          <canvas id="wave-canvas" class="w-full h-full block"></canvas>
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-end pr-4">
+            <span id="last-hit-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-royalGold/20 text-royalGoldLight border border-royalGold/40">
+              Ready to Play
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Instrument Stage -->
+      <div id="instrument-stage" class="kbach-border rounded-3xl bg-gradient-to-b from-templeSurface via-[#1a0d12] to-templeNight p-4 sm:p-6 min-h-[340px] flex flex-col justify-between relative overflow-hidden">
+      </div>
+
+      <!-- Quick Rhythm Companion -->
+      <div class="kbach-border rounded-3xl bg-templeSurface/90 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🪘</span>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-royalGoldLight">បន្ទះចង្វាក់រួម • Rhythm Companion</div>
+            <div class="text-[11px] text-parchment/70">វាយឈិង ឬស្គរជួយរក្សាចង្វាក់ពេលលេងភ្លេង • Quick Chhing &amp; Skor pulse</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="triggerPad('chhing', 'chhing-open')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-b from-amber-300 to-royalGold text-templeNight shadow hover:brightness-110 active:scale-95 transition">
+            🔔 ឈិង "ឆេង" (Open)
+          </button>
+          <button type="button" onclick="triggerPad('chhing', 'chhing-muted')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-b from-jadeLight to-jadeTeal text-white shadow hover:brightness-110 active:scale-95 transition">
+            🔕 ឈិង "ឈឹង" (Muted)
+          </button>
+          <button type="button" onclick="triggerPad('skor', 'skor-thom-boom')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-b from-lacquerCrimson to-lacquerDeep text-parchment border border-royalGold/40 shadow hover:brightness-110 active:scale-95 transition">
+            🥁 ស្គរធំ • Skor Thom
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 20 KHMER SONGS & MULTI-TRACK LEARNING ==================== -->
+    <section id="section-learn" class="space-y-5 hidden">
+      <div class="kbach-border rounded-3xl bg-templeSurface/95 p-4 sm:p-6 space-y-5">
+
+        <!-- Header, Filter & Search for 20 Songs -->
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-royalGold/20 pb-4">
+          <div class="space-y-1">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-royalGoldLight">
+              🎶 រៀនបទភ្លេងខ្មែរ (២០ បទ) • 20 Khmer Songs &amp; Multi-Track Studio
+            </h2>
+            <p class="text-xs sm:text-sm text-parchment/80">
+              ជ្រើសរើសបទភ្លេង និងជ្រើសរើសឧបករណ៍ដែលអ្នកចង់ស្តាប់ (រនាត ឃឹម ខ្លុយ ទ្រសោ ស្គរ ឈិង) • Select any song &amp; instrument tracks
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <input id="song-search-input" type="search" oninput="filterSongsCatalog()"
+              placeholder="ស្វែងរកបទភ្លេង ឬអាក័រ • Search song or chord (e.g. Am, G, Dm)..."
+              class="px-3.5 py-2 rounded-xl bg-templeNight text-parchment placeholder-parchment/45 text-xs sm:text-sm border border-royalGold/30 focus:outline-none focus:border-royalGold w-full sm:w-72" />
+
+            <select id="song-category-filter" onchange="filterSongsCatalog()"
+              class="px-3 py-2 rounded-xl bg-templeNight text-royalGoldLight text-xs sm:text-sm font-bold border border-royalGold/30 focus:outline-none">
+              <option value="all">ទាំងអស់ • All (20 Songs)</option>
+              <option value="Pin Peat / Ceremonial">ពិណពាទ្យ &amp; ភ្លេងការ • Pin Peat / Ceremonial</option>
+              <option value="Mohori / Classical">មហោរី &amp; បុរាណ • Mohori / Classical</option>
+              <option value="Folk / Dance">ប្រជាប្រិយ &amp; រាំវង់ • Folk / Dance</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 20-Song Selector Grid -->
+        <div id="song-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-h-60 overflow-y-auto pr-1">
+        </div>
+
+        <!-- Per-Instrument Track / Tool Mixer (Select Which Tool(s) to Hear During Song Playback) -->
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-templeNight/85 border border-royalGold/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-royalGoldLight">
+                🎛️ ជ្រើសរើសសំឡេងឧបករណ៍ពេលចាក់បទ • Instrument Track Selector (Listen / Mute / Solo)
+              </h3>
+              <p class="text-[11px] text-parchment/70">
+                ចុចបើក/បិទ ឧបករណ៍នីមួយៗ ឬចុច "Solo" ដើម្បីស្តាប់តែឧបករណ៍មួយមុខគត់ • Toggle instruments or Solo one tool
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="setAllTracksEnabled(true)"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold bg-jadeTeal/35 hover:bg-jadeTeal/55 text-teal-200 border border-teal-400/30 transition">
+                បើកទាំងអស់ • All ON
+              </button>
+              <button type="button" onclick="soloSingleTrack('roneat')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold bg-royalGold/20 hover:bg-royalGold/35 text-royalGoldLight border border-royalGold/35 transition">
+                Solo រនាត
+              </button>
+              <button type="button" onclick="soloSingleTrack('khim')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold bg-royalGold/20 hover:bg-royalGold/35 text-royalGoldLight border border-royalGold/35 transition">
+                Solo ឃឹម
+              </button>
+              <button type="button" onclick="soloSingleTrack('khloy')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold bg-royalGold/20 hover:bg-royalGold/35 text-royalGoldLight border border-royalGold/35 transition">
+                Solo ខ្លុយ
+              </button>
+            </div>
+          </div>
+
+          <div id="track-mixer-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          </div>
+        </div>
+
+        <!-- Active Song Details & Transport Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-templeNight/75 p-4 rounded-2xl border border-royalGold/25">
+          <div class="lg:col-span-5 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="song-number-badge" class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded bg-royalGold text-templeNight">#01 / 20</span>
+              <span id="song-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-jadeTeal/40 text-teal-200 border border-teal-400/30">
+                Pin Peat / Ceremonial
+              </span>
+              <span id="song-meter" class="text-xs text-royalGold font-semibold">4/4 • Hom Rong</span>
+              <span id="active-chord-badge" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-royalGoldLight border border-royalGold/50">
+                អាក័រ: C
+              </span>
+            </div>
+            <h3 id="song-title-kh" class="text-xl font-extrabold text-royalGoldLight">ហោមរោង</h3>
+            <p id="song-title-en" class="text-xs sm:text-sm text-parchment/85 font-medium">Hom Rong (Traditional Opening Overture)</p>
+            <p id="song-chord-progression-line" class="text-xs font-mono text-teal-200/95">
+              Progression: C → G → Am → F
+            </p>
+            <p id="song-desc" class="text-xs text-parchment/70 pt-0.5">
+              Opening ceremonial phrase announcing the ensemble with rising pentatonic cadence and Chhing/Skor pulse.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-2">
+            <button id="chord-comp-btn" type="button" onclick="toggleChordAccompaniment()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-jadeTeal/35 text-teal-200 border border-teal-400/40 transition">
+              🎸 អាក័រគាំទ្រ: ON
+            </button>
+            <div class="flex rounded-xl bg-templeCard p-1 border border-royalGold/25">
+              <button id="mode-listen" type="button" onclick="setPracticeMode('listen')"
+                class="practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-royalGold text-templeNight">
+                👂 ស្តាប់ • Listen
+              </button>
+              <button id="mode-practice" type="button" onclick="setPracticeMode('practice')"
+                class="practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-parchment/80 hover:text-white">
+                🎯 ហាត់លេង • Guided Play
+              </button>
+            </div>
+
+            <button id="play-song-btn" type="button" onclick="toggleSongPlayback()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-jadeLight to-jadeTeal text-white shadow-jadeGlow hover:brightness-110 transition">
+              ▶ ចាក់បទ • Play
+            </button>
+
+            <button type="button" onclick="stepSongNote(-1)"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-templeCard hover:bg-white/10 text-parchment border border-white/15 transition">
+              ⏮ ថយ
+            </button>
+            <button type="button" onclick="stepSongNote(1)"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-templeCard hover:bg-white/10 text-parchment border border-white/15 transition">
+              ⏭ បន្ទាប់
+            </button>
+            <button type="button" onclick="resetSongProgress()"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-lacquerCrimson/60 hover:bg-lacquerCrimson text-parchment border border-royalGold/30 transition">
+              ↺ ដើមវិញ
+            </button>
+
+            <div class="flex items-center gap-2 bg-templeCard px-3 py-1.5 rounded-xl border border-royalGold/20">
+              <span class="text-xs text-parchment/80">ល្បឿន:</span>
+              <input id="song-tempo" type="range" min="55" max="155" value="92" oninput="updateTempo(this.value)"
+                class="w-20 accent-amber-400 cursor-pointer" />
+              <span id="tempo-display" class="text-xs font-mono text-royalGold font-bold w-14">92 BPM</span>
+            </div>
+
+            <button id="loop-song-btn" type="button" onclick="toggleLoopSong()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-royalGold/20 text-royalGoldLight border border-royalGold/40 transition">
+              🔁 Loop: ON
+            </button>
+          </div>
+        </div>
+
+        <!-- Note & Rhythm Step Ribbon -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs text-parchment/75">
+            <span id="guided-status-label" class="font-semibold text-teal-300">
+              Mode: Listen &amp; Watch — Active selected instrument tracks play in sequence
+            </span>
+            <span id="song-step-counter" class="font-mono text-royalGold">Step 1 / 16</span>
+          </div>
+          <div id="song-notes-ribbon" class="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-16 gap-2 p-3 rounded-2xl bg-templeNight border border-royalGold/20 overflow-x-auto">
+          </div>
+        </div>
+
+        <!-- Guided Practice Play Strip -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h4 class="text-sm font-bold text-royalGoldLight">
+                ក្តារចុចហាត់លេង • Guided Note Pads
+              </h4>
+              <select id="practice-instrument-select" onchange="state.practiceInstrument = this.value"
+                class="bg-templeCard text-royalGoldLight text-xs font-bold px-2.5 py-1 rounded-lg border border-royalGold/30">
+                <option value="roneat">រនាតឯក • Roneat</option>
+                <option value="khim">ឃឹម • Khim</option>
+                <option value="khloy">ខ្លុយ • Khloy</option>
+                <option value="tro">ទ្រសោ • Tro Sau</option>
+              </select>
+            </div>
+            <span id="practice-score-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-jadeTeal/30 text-teal-200 border border-teal-400/30">
+              ពិន្ទុត្រឹមត្រូវ • Hits: 0
+            </span>
+          </div>
+          <div id="learning-pad-strip" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: CULTURAL & INSTRUMENT GUIDE ==================== -->
+    <section id="section-guide" class="space-y-5 hidden">
+      <div class="kbach-border rounded-3xl bg-templeSurface/95 p-4 sm:p-6 space-y-6">
+        <div class="border-b border-royalGold/20 pb-4">
+          <h2 class="text-lg sm:text-2xl font-extrabold text-royalGoldLight">
+            🏛️ វប្បធម៌ភ្លេងខ្មែរ • Khmer Ensembles &amp; Instrument Guide
+          </h2>
+          <p class="text-xs sm:text-sm text-parchment/80 mt-1">
+            ស្វែងយល់ពី ភ្លេងពិណពាទ្យ (Pin Peat) ភ្លេងមហោរី (Mohori) ភ្លេងការ (Phleng Kar) និងតួនាទី ខ្លុយ ឃឹម រនាត ទ្រ ស្គរ ឈិង
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-lacquerCrimson/55 to-templeCard border border-royalGold/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-royalGoldLight">ភ្លេងពិណពាទ្យ • Pin Peat</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-royalGold/20 text-royalGoldLight font-bold">Ceremonial</span>
+            </div>
+            <p class="text-xs text-parchment/85 leading-relaxed">
+              Classical ceremonial ensemble led by <strong>Roneat Ek</strong> (រនាតឯក) with deep <strong>Skor Thom</strong> (ស្គរធំ) and <strong>Chhing</strong> (ឈិង) for temple rites, royal events, and classical dance.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-jadeTeal/45 to-templeCard border border-teal-400/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-teal-200">ភ្លេងមហោរី • Mohori</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-jadeTeal/40 text-teal-100 font-bold">Lyrical</span>
+            </div>
+            <p class="text-xs text-parchment/85 leading-relaxed">
+              Melodic ensemble featuring <strong>Khloy</strong> (ខ្លុយ), <strong>Khim</strong> (ឃឹម), <strong>Tro Sau / Tro Che</strong> (ទ្រសោ / ទ្រឆេ), and <strong>Chhing</strong> for poetic and social repertoire.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-templeBronze/55 to-templeCard border border-amber-400/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-amber-200">ភ្លេងការ • Phleng Kar</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-bold">Wedding &amp; Blessing</span>
+            </div>
+            <p class="text-xs text-parchment/85 leading-relaxed">
+              Sacred traditional wedding &amp; blessing repertoire celebrating family harmony, auspicious passages, and lyrical melodies on bamboo flute, fiddles, and percussion.
+            </p>
+          </div>
+        </div>
+
+        <div id="instrument-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-auto border-t border-royalGold/20 bg-templeNight/95 py-4 px-4 text-center text-xs text-parchment/65">
+    <p>
+      សំនៀងខ្មែរ • Khmer Musical Instruments Studio (រនាតឯក • ឃឹម • ខ្លុយ • ទ្រសោ/ទ្រឆេ • ស្គរ • ឈិង)
+    </p>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. MUSICAL SCALE, CHORDS, INSTRUMENTS & 20 KHMER SONGS DATA
+       ========================================================================= */
+
+    // Convert MIDI note number to frequency in Hz
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    // Chord definitions (MIDI intervals / pitch classes & Khmer/EN chord names)
+    const CHORD_LIBRARY = {
+      'C':   { name: 'C',   kh: 'ដូម៉ាជ័រ (C)',    tones: [60, 64, 67],     scale: [60, 62, 64, 67, 69, 72] },
+      'G':   { name: 'G',   kh: 'សុលម៉ាជ័រ (G)',   tones: [55, 59, 62, 67], scale: [55, 57, 59, 62, 64, 67, 69] },
+      'D7':  { name: 'D7',  kh: 'រេសេប៉ា (D7)',    tones: [50, 54, 57, 60], scale: [50, 54, 57, 60, 62, 66, 69] },
+      'Am':  { name: 'Am',  kh: 'ឡាមីន័រ (Am)',   tones: [57, 60, 64],     scale: [57, 60, 62, 64, 67, 69, 72] },
+      'Em':  { name: 'Em',  kh: 'មីមីន័រ (Em)',    tones: [52, 55, 59, 64], scale: [52, 55, 59, 62, 64, 67] },
+      'F':   { name: 'F',   kh: 'ហ្វាម៉ាជ័រ (F)',   tones: [53, 57, 60, 65], scale: [53, 57, 60, 62, 65, 67, 69] },
+      'Dm':  { name: 'Dm',  kh: 'រេមីន័រ (Dm)',    tones: [50, 53, 57, 62], scale: [50, 53, 57, 60, 62, 65, 67] },
+      'A':   { name: 'A',   kh: 'ឡាម៉ាជ័រ (A)',    tones: [57, 61, 64],     scale: [57, 61, 64, 66, 69, 71] },
+      'Bb':  { name: 'Bb',  kh: 'ស៊ីបេម៉ុល (Bb)',  tones: [58, 62, 65, 70], scale: [58, 62, 65, 67, 70, 72] },
+      'Gm':  { name: 'Gm',  kh: 'សុលមីន័រ (Gm)',   tones: [55, 58, 62, 67], scale: [55, 58, 62, 65, 67, 70] },
+      'Cm':  { name: 'Cm',  kh: 'ដូមីន័រ (Cm)',    tones: [60, 63, 67, 72], scale: [60, 63, 67, 70, 72] },
+      'E':   { name: 'E',   kh: 'មីម៉ាជ័រ (E)',    tones: [52, 56, 59, 64], scale: [52, 56, 59, 61, 64, 66] },
+      'G#m': { name: 'G#m', kh: 'សុលឌ្យេសមីន័រ',  tones: [56, 59, 63, 68], scale: [56, 59, 63, 66, 68] },
+      'C#m': { name: 'C#m', kh: 'ដូឌ្យេសមីន័រ',   tones: [61, 64, 68, 73], scale: [61, 64, 68, 71, 73] },
+      'B':   { name: 'B',   kh: 'ស៊ីម៉ាជ័រ (B)',    tones: [59, 63, 66, 71], scale: [59, 63, 66, 68, 71] },
+    };
+
+    // Map scale pads to MIDI notes that harmonize smoothly with chord progressions
+    const KHMER_SCALE = [
+      { id: 'do1',  kh: 'ដូ',     solfege: 'Do',   note: 'C4', midi: 60, freq: midiToFreq(60), key: 'a', color: 'from-amber-500 to-yellow-600' },
+      { id: 're1',  kh: 'រេ',     solfege: 'Re',   note: 'D4', midi: 62, freq: midiToFreq(62), key: 's', color: 'from-orange-500 to-amber-600' },
+      { id: 'mi1',  kh: 'មី',     solfege: 'Mi',   note: 'E4', midi: 64, freq: midiToFreq(64), key: 'd', color: 'from-rose-600 to-red-700' },
+      { id: 'fa1',  kh: 'ហ្វា',    solfege: 'Fa',   note: 'F4', midi: 65, freq: midiToFreq(65), key: 'f', color: 'from-emerald-600 to-teal-700' },
+      { id: 'sol1', kh: 'សុល',    solfege: 'Sol',  note: 'G4', midi: 67, freq: midiToFreq(67), key: 'g', color: 'from-teal-600 to-cyan-700' },
+      { id: 'la1',  kh: 'ឡា',     solfege: 'La',   note: 'A4', midi: 69, freq: midiToFreq(69), key: 'h', color: 'from-cyan-600 to-sky-700' },
+      { id: 'ti1',  kh: 'ទី',     solfege: 'Ti',   note: 'B4', midi: 71, freq: midiToFreq(71), key: 'j', color: 'from-amber-400 to-orange-500' },
+      { id: 'do2',  kh: 'ដូខ្ពស់', solfege: 'Do+', note: 'C5', midi: 72, freq: midiToFreq(72), key: 'k', color: 'from-yellow-400 to-royalGold' },
+    ];
+
+    function findScalePadForMidi(midi) {
+      let best = KHMER_SCALE[0];
+      let bestDiff = Infinity;
+      for (const n of KHMER_SCALE) {
+        const diff = Math.abs(((n.midi - midi) % 12 + 12) % 12);
+        const normDiff = Math.min(diff, 12 - diff);
+        if (normDiff < bestDiff) {
+          bestDiff = normDiff;
+          best = n;
+        }
+      }
+      return best;
+    }
+
+    // Helper to build step objects with explicit chord & MIDI note locked to chord tones
+    // arr entries: [midiNote, chordSymbol, beat, chhingMode, skorType]
+    function makeChordSteps(arr) {
+      return arr.map(([midi, chord, beat, chhing = null, skor = null]) => {
+        const pad = findScalePadForMidi(midi);
+        const chordDef = CHORD_LIBRARY[chord] || CHORD_LIBRARY['C'];
+        return {
+          noteId: pad.id,
+          midi,
+          freq: midiToFreq(midi),
+          chord,
+          chordKh: chordDef.kh,
+          chordTones: chordDef.tones,
+          label: pad.kh,
+          beat,
+          chhing,
+          skor
+        };
+      });
+    }
+
+    // 20 Khmer Songs with accurate chord progressions (អាក័រ) & chord-locked melodies
+    const KHMER_SONGS_20 = [
+      {
+        num: 1, id: 'hom-rong', category: 'Pin Peat / Ceremonial',
+        titleKh: 'ហោមរោង', titleEn: 'Hom Rong (Traditional Opening Overture)',
+        meter: '4/4 • Ceremonial Opening', chordSummary: 'C → G → Am → F → G → C',
+        desc: 'Traditional ceremonial overture opening Pin Peat & classical performances with chord-aligned ascending cadence.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'C','2','muted',null], [72,'C','&',null,null],
+          [67,'G','3','open','skor-yol-bend'], [62,'G','&',null,null], [59,'G','4','muted',null], [62,'G','&',null,null],
+          [60,'Am','1','open','skor-thom-boom'], [64,'Am','&',null,null], [69,'Am','2','muted',null], [64,'Am','&',null,null],
+          [65,'F','3','open','skor-sampho'], [69,'F','&',null,null], [67,'G','4','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 2, id: 'saravan', category: 'Folk / Dance',
+        titleKh: 'សារ៉ាវ៉ាន់', titleEn: 'Saravan (Traditional Dance)',
+        meter: '2/4 • Saravan Rhythm', chordSummary: 'Am → Dm → G → C → Am',
+        desc: 'Lively Cambodian dance melody locked to Am / Dm / G / C chord tones with crisp Saravan Chhing & Skor accents.',
+        steps: makeChordSteps([
+          [69,'Am','1','open','skor-thom-boom'], [72,'Am','&',null,null], [69,'Am','2','muted','skor-thom-rim'], [64,'Am','&',null,null],
+          [62,'Dm','1','open','skor-thom-boom'], [65,'Dm','&',null,null], [69,'Dm','2','muted','skor-thom-rim'], [65,'Dm','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [67,'G','2','muted','skor-thom-rim'], [62,'G','&',null,null],
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'Am','2','muted',null], [69,'Am','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 3, id: 'madizon', category: 'Folk / Dance',
+        titleKh: 'ម៉ាឌីហ្សូន', titleEn: 'Madizon (Social Circle Dance)',
+        meter: '4/4 • Madizon Groove', chordSummary: 'C → Am → F → G',
+        desc: 'Joyful social dance melody following C → Am → F → G harmonic movement.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'C','2','muted',null], [64,'C','&','skor-thom-rim'],
+          [69,'Am','3','open','skor-thom-boom'], [64,'Am','&',null,null], [60,'Am','4','muted',null], [64,'Am','&',null,null],
+          [65,'F','1','open','skor-thom-boom'], [69,'F','&',null,null], [72,'F','2','muted',null], [69,'F','&','skor-thom-rim'],
+          [67,'G','3','open','skor-thom-boom'], [71,'G','&',null,null], [67,'G','4','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 4, id: 'ramvong-trad', category: 'Folk / Dance',
+        titleKh: 'រាំវង់', titleEn: 'Ramvong (Classic Circle Dance)',
+        meter: '4/4 • Ramvong', chordSummary: 'C → F → G → C',
+        desc: 'Quintessential Khmer circle-dance melody harmonized over C → F → G → C chords.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'C','2','muted',null], [64,'C','&',null,null],
+          [65,'F','3','open','skor-thom-boom'], [69,'F','&',null,null], [72,'F','4','muted',null], [69,'F','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [74,'G','2','muted',null], [71,'G','&',null,null],
+          [72,'C','3','open','skor-thom-boom'], [67,'C','&',null,null], [64,'C','4','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 5, id: 'ram-kbach', category: 'Folk / Dance',
+        titleKh: 'រាំក្បាច់', titleEn: 'Ram Kbach (Classical Gesture Dance)',
+        meter: '4/4 • Graceful Kbach', chordSummary: 'G → Em → Am → D7 → G',
+        desc: 'Refined classical gesture dance over G → Em → Am → D7 chord tones.',
+        steps: makeChordSteps([
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [74,'G','2','muted',null], [71,'G','&',null,null],
+          [64,'Em','3','open','skor-yol-deep'], [67,'Em','&',null,null], [71,'Em','4','muted',null], [67,'Em','&',null,null],
+          [69,'Am','1','open','skor-thom-boom'], [72,'Am','&',null,null], [69,'Am','2','muted',null], [64,'Am','&',null,null],
+          [66,'D7','3','open','skor-yol-deep'], [69,'D7','&',null,null], [62,'D7','4','muted',null], [67,'G','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 6, id: 'kantrum', category: 'Folk / Dance',
+        titleKh: 'កន្ទ្រឹម', titleEn: 'Kantrum (High-Energy Folk Rhythm)',
+        meter: '2/4 • Driving Kantrum', chordSummary: 'Am → G → F → E',
+        desc: 'Spirited Khmer folk groove over Am → G → F → E chord progression.',
+        steps: makeChordSteps([
+          [69,'Am','1','open','skor-thom-boom'], [64,'Am','&','skor-thom-rim'], [60,'Am','2','muted','skor-sampho'], [64,'Am','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [62,'G','&','skor-thom-rim'], [59,'G','2','muted','skor-sampho'], [62,'G','&',null,null],
+          [65,'F','1','open','skor-thom-boom'], [60,'F','&','skor-thom-rim'], [57,'F','2','muted','skor-sampho'], [60,'F','&',null,null],
+          [64,'E','1','open','skor-thom-boom'], [59,'E','&','skor-thom-rim'], [56,'E','2','muted',null], [64,'Am','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 7, id: 'chhayam', category: 'Folk / Dance',
+        titleKh: 'ឆាយ៉ាំ', titleEn: 'Chhayam (Festive Processional Dance)',
+        meter: '2/4 • Festive Chhayam', chordSummary: 'C → G7 → Am → F → G → C',
+        desc: 'Bright festive processional melody following C, G7, Am, F, and G chord tones.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [67,'C','&',null,null], [64,'C','2','muted','skor-thom-rim'], [67,'C','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [62,'G','2','muted','skor-thom-rim'], [67,'G','&',null,null],
+          [69,'Am','1','open','skor-thom-boom'], [72,'Am','&',null,null], [64,'Am','2','muted','skor-thom-rim'], [69,'Am','&',null,null],
+          [65,'F','1','open','skor-thom-boom'], [69,'F','&',null,null], [67,'G','2','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 8, id: 'chapei-dang-veng', category: 'Mohori / Classical',
+        titleKh: 'ចាប៉ីដងវែង', titleEn: 'Chapei Dang Veng (Narrative Ballad)',
+        meter: '4/4 • Poetic Narrative', chordSummary: 'Dm → Gm → A → Dm',
+        desc: 'Expressive storytelling melody over Dm → Gm → A → Dm harmonic progression.',
+        steps: makeChordSteps([
+          [62,'Dm','1','open','skor-yol-deep'], [65,'Dm','&',null,null], [69,'Dm','2','muted',null], [65,'Dm','&',null,null],
+          [67,'Gm','3','open',null], [70,'Gm','&',null,null], [62,'Gm','4','muted','skor-yol-deep'], [67,'Gm','&',null,null],
+          [69,'A','1','open','skor-yol-deep'], [73,'A','&',null,null], [64,'A','2','muted',null], [69,'A','&',null,null],
+          [65,'Dm','3','open',null], [62,'Dm','&',null,null], [57,'Dm','4','muted',null], [62,'Dm','&','open','skor-yol-deep']
+        ])
+      },
+      {
+        num: 9, id: 'champa-battambang', category: 'Mohori / Classical',
+        titleKh: 'ចំប៉ាបាត់ដំបង', titleEn: 'Champa Battambang (Classical Favorite)',
+        meter: '4/4 • Classic Khmer Chord Progression', chordSummary: 'G → Em → Am → D7 → C → G',
+        desc: 'Iconic Khmer melody harmonized with G → Em → Am → D7 → C chord progression.',
+        steps: makeChordSteps([
+          [67,'G','1','open',null], [71,'G','&',null,null], [67,'G','2','muted','skor-yol-deep'], [62,'G','&',null,null],
+          [64,'Em','3','open',null], [67,'Em','&',null,null], [71,'Em','4','muted',null], [67,'Em','&',null,null],
+          [69,'Am','1','open','skor-yol-deep'], [72,'Am','&',null,null], [69,'Am','2','muted',null], [64,'Am','&',null,null],
+          [66,'D7','3','open',null], [69,'D7','&',null,null], [72,'C','4','muted',null], [67,'G','&','open','skor-yol-deep']
+        ])
+      },
+      {
+        num: 10, id: 'bopha-prei-phnom', category: 'Mohori / Classical',
+        titleKh: 'បុប្ផាព្រៃភ្នំ', titleEn: 'Bopha Prei Phnom (Mountain Blossom)',
+        meter: '4/4 • Lyrical Modal Flow', chordSummary: 'Dm → C → Gm → A',
+        desc: 'Poetic Khmer song following Dm → C → Gm → A chord progression.',
+        steps: makeChordSteps([
+          [62,'Dm','1','open','skor-yol-deep'], [65,'Dm','&',null,null], [69,'Dm','2','muted',null], [65,'Dm','&',null,null],
+          [60,'C','3','open',null], [64,'C','&',null,null], [67,'C','4','muted',null], [64,'C','&',null,null],
+          [67,'Gm','1','open','skor-yol-deep'], [70,'Gm','&',null,null], [62,'Gm','2','muted',null], [67,'Gm','&',null,null],
+          [69,'A','3','open',null], [73,'A','&',null,null], [64,'A','4','muted',null], [62,'Dm','&','open','skor-yol-deep']
+        ])
+      },
+      {
+        num: 11, id: 'preah-thong-neang-neak', category: 'Pin Peat / Ceremonial',
+        titleKh: 'ព្រះថោងនាងនាគ', titleEn: 'Preah Thong Neang Neak (Royal Legend)',
+        meter: '4/4 • Grand Legend', chordSummary: 'Am → F → G → Am',
+        desc: 'Noble ceremonial melody anchored on Am → F → G → Am chord progression.',
+        steps: makeChordSteps([
+          [69,'Am','1','open','skor-thom-boom'], [72,'Am','&',null,null], [64,'Am','2','muted','skor-yol-bend'], [69,'Am','&',null,null],
+          [65,'F','3','open','skor-thom-boom'], [69,'F','&',null,null], [72,'F','4','muted',null], [69,'F','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&','skor-yol-bend'], [67,'G','2','muted',null], [62,'G','&',null,null],
+          [64,'Am','3','open','skor-thom-boom'], [69,'Am','&',null,null], [64,'Am','4','muted',null], [69,'Am','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 12, id: 'champa-koh-thmei', category: 'Mohori / Classical',
+        titleKh: 'ចំប៉ាកោះថ្ម', titleEn: 'Champa Koh Thmei (Champa Blossom)',
+        meter: '4/4 • Poetic Flow', chordSummary: 'Am → Dm → E → Am',
+        desc: 'Romantic Khmer melody following Am → Dm → E → Am chords.',
+        steps: makeChordSteps([
+          [69,'Am','1','open',null], [72,'Am','&',null,null], [64,'Am','2','muted',null], [69,'Am','&',null,null],
+          [62,'Dm','3','open','skor-yol-deep'], [65,'Dm','&',null,null], [69,'Dm','4','muted',null], [65,'Dm','&',null,null],
+          [64,'E','1','open',null], [68,'E','&',null,null], [71,'E','2','muted',null], [68,'E','&',null,null],
+          [69,'Am','3','open','skor-yol-deep'], [64,'Am','&',null,null], [60,'Am','4','muted',null], [69,'Am','&','open',null]
+        ])
+      },
+      {
+        num: 13, id: 'kromom-saravan', category: 'Folk / Dance',
+        titleKh: 'ក្រមុំសារ៉ាវ៉ាន់', titleEn: 'Kromom Saravan (Young Maiden\'s Saravan)',
+        meter: '2/4 • Bright Saravan', chordSummary: 'G → Em → C → D7 → G',
+        desc: 'Playful Saravan melody built on G → Em → C → D7 chord tones.',
+        steps: makeChordSteps([
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [74,'G','2','muted','skor-thom-rim'], [71,'G','&',null,null],
+          [64,'Em','1','open','skor-thom-boom'], [67,'Em','&',null,null], [71,'Em','2','muted','skor-thom-rim'], [67,'Em','&',null,null],
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'C','2','muted','skor-thom-rim'], [64,'C','&',null,null],
+          [66,'D7','1','open','skor-thom-boom'], [69,'D7','&',null,null], [62,'D7','2','muted',null], [67,'G','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 14, id: 'pka-angkeabos', category: 'Mohori / Classical',
+        titleKh: 'ផ្កាអង្គាបុស្ប', titleEn: 'Pka Angkeabos (Angkeabos Flower)',
+        meter: '4/4 • Classical Elegance', chordSummary: 'C → Am → Dm → G7 → C',
+        desc: 'Delicate classical motif harmonized over C → Am → Dm → G7 → C.',
+        steps: makeChordSteps([
+          [60,'C','1','open',null], [64,'C','&',null,null], [67,'C','2','muted',null], [64,'C','&',null,null],
+          [69,'Am','3','open','skor-yol-deep'], [64,'Am','&',null,null], [60,'Am','4','muted',null], [64,'Am','&',null,null],
+          [62,'Dm','1','open',null], [65,'Dm','&',null,null], [69,'Dm','2','muted',null], [65,'Dm','&',null,null],
+          [67,'G','3','open','skor-yol-deep'], [62,'G','&',null,null], [59,'G','4','muted',null], [60,'C','&','open',null]
+        ])
+      },
+      {
+        num: 15, id: 'bong-huos-haeuy', category: 'Mohori / Classical',
+        titleKh: 'បងហួសហើយ', titleEn: 'Bong Huos Haeuy (Expressive Ballad)',
+        meter: '4/4 • Sentimental', chordSummary: 'Bb → Gm → Cm → F → Bb',
+        desc: 'Expressive Khmer progression using Bb → Gm → Cm → F chord tones.',
+        steps: makeChordSteps([
+          [58,'Bb','1','open','skor-yol-deep'], [62,'Bb','&',null,null], [65,'Bb','2','muted',null], [62,'Bb','&',null,null],
+          [55,'Gm','3','open',null], [58,'Gm','&',null,null], [62,'Gm','4','muted',null], [58,'Gm','&',null,null],
+          [60,'Cm','1','open','skor-yol-deep'], [63,'Cm','&',null,null], [67,'Cm','2','muted',null], [63,'Cm','&',null,null],
+          [65,'F','3','open',null], [60,'F','&',null,null], [57,'F','4','muted',null], [58,'Bb','&','open',null]
+        ])
+      },
+      {
+        num: 16, id: 'tuk-ngor', category: 'Folk / Dance',
+        titleKh: 'ទូកង', titleEn: 'Tuk Ngor (Royal Racing Boat Chant)',
+        meter: '2/4 • Rowing Cadence', chordSummary: 'C → F → G → C',
+        desc: 'Rhythmic rowing chant locked cleanly to C → F → G → C chords.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&','skor-thom-rim'], [67,'C','2','muted','skor-thom-boom'], [64,'C','&',null,null],
+          [65,'F','1','open','skor-thom-boom'], [69,'F','&','skor-thom-rim'], [72,'F','2','muted','skor-thom-boom'], [69,'F','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&','skor-thom-rim'], [67,'G','2','muted','skor-thom-boom'], [62,'G','&',null,null],
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&','skor-thom-rim'], [67,'C','2','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 17, id: 'phleng-kar-hae-chamnoun', category: 'Pin Peat / Ceremonial',
+        titleKh: 'ភ្លេងការ • ហែជំនូន', titleEn: 'Phleng Kar - Hae Chamnoun (Procession)',
+        meter: '4/4 • Auspicious Wedding', chordSummary: 'G → C → D7 → G',
+        desc: 'Auspicious Khmer wedding procession melody harmonized with G → C → D7 → G.',
+        steps: makeChordSteps([
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [74,'G','2','muted',null], [71,'G','&',null,null],
+          [72,'C','3','open','skor-thom-boom'], [67,'C','&',null,null], [64,'C','4','muted',null], [60,'C','&',null,null],
+          [66,'D7','1','open','skor-thom-boom'], [69,'D7','&',null,null], [62,'D7','2','muted',null], [66,'D7','&',null,null],
+          [67,'G','3','open','skor-sampho'], [71,'G','&',null,null], [67,'G','4','muted',null], [67,'G','&','open','skor-thom-boom']
+        ])
+      },
+      {
+        num: 18, id: 'svay-rieng-duong-chet', category: 'Mohori / Classical',
+        titleKh: 'ស្វាយរៀងដួងចិត្ត', titleEn: 'Svay Rieng Duong Chet (Beloved Heart)',
+        meter: '4/4 • Lyrical Song', chordSummary: 'C → G → Am → F → G → C',
+        desc: 'Warm Khmer song melody following C → G → Am → F → G → C progression.',
+        steps: makeChordSteps([
+          [60,'C','1','open',null], [64,'C','&',null,null], [67,'C','2','muted','skor-yol-deep'], [64,'C','&',null,null],
+          [67,'G','3','open',null], [71,'G','&',null,null], [67,'G','4','muted',null], [62,'G','&',null,null],
+          [69,'Am','1','open','skor-yol-deep'], [64,'Am','&',null,null], [60,'Am','2','muted',null], [64,'Am','&',null,null],
+          [65,'F','3','open',null], [69,'F','&',null,null], [67,'G','4','muted',null], [60,'C','&','open',null]
+        ])
+      },
+      {
+        num: 19, id: 'reatrey-suosdey', category: 'Mohori / Classical',
+        titleKh: 'រាត្រីសួស្តី', titleEn: 'Reatrey Suosdey (Good Evening Serenade)',
+        meter: '4/4 • Serene Evening', chordSummary: 'E → G#m → C#m → B → A → E',
+        desc: 'Serene evening progression following E → G#m → C#m → B → A → E chord tones.',
+        steps: makeChordSteps([
+          [64,'E','1','open',null], [68,'E','&',null,null], [71,'E','2','muted',null], [68,'E','&',null,null],
+          [68,'G#m','3','open','skor-yol-deep'], [71,'G#m','&',null,null], [63,'G#m','4','muted',null], [68,'G#m','&',null,null],
+          [61,'C#m','1','open',null], [64,'C#m','&',null,null], [68,'C#m','2','muted',null], [64,'C#m','&',null,null],
+          [66,'B','3','open','skor-yol-deep'], [69,'A','&',null,null], [64,'E','4','muted',null], [64,'E','&','open',null]
+        ])
+      },
+      {
+        num: 20, id: 'sophamungkol', category: 'Pin Peat / Ceremonial',
+        titleKh: 'សុភមង្គល', titleEn: 'Sophamungkol (Auspicious Blessing)',
+        meter: '4/4 • Blessing Finale', chordSummary: 'C → F → G7 → C',
+        desc: 'Uplifting blessing melody locked to C → F → G7 → C chord progression.',
+        steps: makeChordSteps([
+          [60,'C','1','open','skor-thom-boom'], [64,'C','&',null,null], [67,'C','2','muted',null], [72,'C','&',null,null],
+          [65,'F','3','open','skor-thom-boom'], [69,'F','&',null,null], [72,'F','4','muted','skor-sampho'], [69,'F','&',null,null],
+          [67,'G','1','open','skor-thom-boom'], [71,'G','&',null,null], [67,'G','2','muted',null], [62,'G','&',null,null],
+          [64,'C','3','open','skor-thom-boom'], [67,'C','&',null,null], [64,'C','4','muted',null], [60,'C','&','open','skor-thom-boom']
+        ])
+      }
+    ];
+
+    const state = {
+      activeSection: 'studio',
+      activeInstrument: 'roneat',
+      practiceInstrument: 'roneat',
+      octave: 0,
+      masterVolume: 0.82,
+      showLabels: true,
+      activeSongId: 'hom-rong',
+      searchQuery: '',
+      categoryFilter: 'all',
+      practiceMode: 'listen', // 'listen' | 'practice'
+      chordAccompaniment: true,
+      isPlayingSong: false,
+      songStepIndex: 0,
+      songTempo: 92,
+      loopSong: true,
+      practiceHits: 0,
+      recentPulses: [],
+      trackEnabled: {
+        roneat: true,
+        khim: true,
+        khloy: true,
+        tro: true,
+        skor: true,
+        chhing: true,
+      },
+    };
+
+    const INSTRUMENT_META = {
+      roneat: {
+        nameKh: 'រនាតឯក',
+        nameEn: 'Roneat Ek',
+        shortKh: 'រនាត',
+        category: 'Trough Xylophone • Bamboo & Hardwood Bars',
+        ensemble: 'Pin Peat (ភ្លេងពិណពាទ្យ)',
+        desc: 'Leads classical ceremonial ensembles with bright, resonant wooden bars tuned in a seven-tone equidistant scale.',
+        technique: 'Strike near the center of each bar with padded mallets and let bars ring cleanly.',
+        hint: 'ប៉ះបន្ទះឈើ ឬចុច A S D F G H J K • Tap wooden bars or use keys A–K',
+      },
+      khim: {
+        nameKh: 'ឃឹម',
+        nameEn: 'Khim',
+        shortKh: 'ឃឹម',
+        category: 'Hammered Dulcimer • Metallic Strings',
+        ensemble: 'Mohori (ភ្លេងមហោរី)',
+        desc: 'Produces sparkling bell-like tones and chordal resonance with lightweight bamboo strikers.',
+        technique: 'Bounce strikers lightly off the strings for crisp, clear articulation.',
+        hint: 'ប៉ះខ្សែឃឹម ឬចុច A S D F G H J K • Tap dulcimer pads or use keys A–K',
+      },
+      khloy: {
+        nameKh: 'ខ្លុយ',
+        nameEn: 'Khloy',
+        shortKh: 'ខ្លុយ',
+        category: 'Bamboo Flute • Breath & Finger Holes',
+        ensemble: 'Mohori & Phleng Kar',
+        desc: 'Expressive Khmer bamboo flute bringing lyrical phrasing and gentle vibrato to melodies.',
+        technique: 'Use steady breath support and subtle pitch inflection on sustained notes.',
+        hint: 'ប៉ះប្រហោងខ្លុយ ឬចុច A S D F G H J K • Tap bamboo pads or use keys A–K',
+      },
+      tro: {
+        nameKh: 'ទ្រសោ / ទ្រឆេ',
+        nameEn: 'Tro Sau & Tro Che',
+        shortKh: 'ទ្រសោ',
+        category: 'Bowed Lutes • Coconut & Hardwood Bodies',
+        ensemble: 'Mohori (ភ្លេងមហោរី)',
+        desc: 'Singing bowed fiddles adding warm vocal-like phrasing and expressive vibrato.',
+        technique: 'Draw smooth bow strokes with subtle finger vibrato.',
+        hint: 'ប៉ះខ្សែទ្រសោ/ទ្រឆេ ឬចុច A S D F G H J K • Tap strings or use keys A–K',
+      },
+      skor: {
+        nameKh: 'ស្គរធំ / ស្គរយោល',
+        nameEn: 'Skor Thom & Skor Yol',
+        shortKh: 'ស្គរ',
+        category: 'Two-Headed Drums • Ceremonial & Dance',
+        ensemble: 'Pin Peat & Folk Ensembles',
+        desc: 'Anchors ceremonial grandeur and dance rhythm with deep bass and pitch-bent skins.',
+        technique: 'Alternate deep center booms with crisp rim strikes and pitch-bending hits.',
+        hint: 'វាយស្បែកស្គរ ឬចុច 1–5 • Tap drum heads or press keys 1–5',
+      },
+      chhing: {
+        nameKh: 'ឈិង',
+        nameEn: 'Chhing',
+        shortKh: 'ឈិង',
+        category: 'Bronze Cup Cymbals • Timekeeper',
+        ensemble: 'All Khmer Ensembles',
+        desc: 'Small thick bronze cymbals regulating meter with ringing "Chhing" and damped "Chhung" strokes.',
+        technique: 'Ring open ("ឆេង") on accented beats and press together ("ឈឹង") for damped beats.',
+        hint: 'វាយឈិង "ឆេង" [Q] និង "ឈឹង" [E] • Open ring & muted strike',
+      },
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let analyser = null;
+    let songTimerId = null;
+
+    function getActiveSong() {
+      return KHMER_SONGS_20.find((s) => s.id === state.activeSongId) || KHMER_SONGS_20[0];
+    }
+
+    function toggleChordAccompaniment() {
+      state.chordAccompaniment = !state.chordAccompaniment;
+      const btn = document.getElementById('chord-comp-btn');
+      if (btn) {
+        btn.textContent = `🎸 អាក័រគាំទ្រ: ${state.chordAccompaniment ? 'ON' : 'OFF'}`;
+        btn.className = state.chordAccompaniment
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-jadeTeal/35 text-teal-200 border border-teal-400/40 transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-parchment/60 border border-white/15 transition';
+      }
+    }
+
+    function renderActiveSong() {
+      const song = getActiveSong();
+      if (!song) return;
+
+      if (state.songStepIndex < 0 || state.songStepIndex >= song.steps.length) {
+        state.songStepIndex = 0;
+      }
+
+      const step = song.steps[state.songStepIndex];
+      const numBadge = document.getElementById('song-number-badge');
+      const catBadge = document.getElementById('song-badge');
+      const meterEl = document.getElementById('song-meter');
+      const chordBadge = document.getElementById('active-chord-badge');
+      const titleKh = document.getElementById('song-title-kh');
+      const titleEn = document.getElementById('song-title-en');
+      const progLine = document.getElementById('song-chord-progression-line');
+      const descEl = document.getElementById('song-desc');
+      const stepCounter = document.getElementById('song-step-counter');
+      const ribbon = document.getElementById('song-notes-ribbon');
+
+      if (numBadge) numBadge.textContent = `#${String(song.num).padStart(2, '0')} / 20`;
+      if (catBadge) catBadge.textContent = song.category;
+      if (meterEl) meterEl.textContent = song.meter;
+      if (chordBadge) chordBadge.textContent = `អាក័រ: ${step.chord} (${step.chordKh})`;
+      if (titleKh) titleKh.textContent = song.titleKh;
+      if (titleEn) titleEn.textContent = song.titleEn;
+      if (progLine) progLine.textContent = `Progression: ${song.chordSummary}`;
+      if (descEl) descEl.textContent = song.desc;
+      if (stepCounter) stepCounter.textContent = `Step ${state.songStepIndex + 1} / ${song.steps.length}`;
+
+      if (ribbon) {
+        ribbon.innerHTML = song.steps.map((st, idx) => {
+          const isCurrent = idx === state.songStepIndex;
+          return `
+            <button type="button" onclick="stopSongPlayback(); state.songStepIndex = ${idx}; renderActiveSong(); playSelectedTracksForStep(getActiveSong().steps[${idx}]);"
+              class="p-2 rounded-xl border text-center transition flex flex-col items-center justify-between gap-1 min-w-[68px] ${
+                isCurrent
+                  ? 'bg-gradient-to-b from-royalGold to-amber-500 text-templeNight border-amber-100 scale-105 shadow-goldGlow font-extrabold'
+                  : 'bg-templeCard/80 text-parchment border-white/10 hover:border-royalGold/40'
+              }">
+              <span class="text-[10px] font-mono opacity-80">${st.beat} • ${st.chord}</span>
+              <span class="text-xs sm:text-sm font-extrabold leading-tight">${st.label}</span>
+              <span class="text-[10px] opacity-85">${st.chhing === 'open' ? '🔔ឆេង' : st.chhing === 'muted' ? '🔕ឈឹង' : st.skor ? '🥁' : '•'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      highlightGuidedTargetPad();
+    }
+
+    async function ensureAudioContext(showFeedback = false) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(state.masterVolume, audioCtx.currentTime);
+
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+
+          masterGain.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
+
+        updateAudioStatusUI(true);
+        if (showFeedback) {
+          showBanner('សំឡេងបានត្រៀមរួចរាល់ • Web Audio synthesizer active!');
+        }
+        return true;
+      } catch (err) {
+        console.error('AudioContext error:', err);
+        showBanner('មិនអាចបើកសំឡេងបានទេ • Unable to initialize Web Audio.');
+        return false;
+      }
+    }
+
+    function updateAudioStatusUI(ready) {
+      const dot = document.getElementById('audio-dot');
+      const text = document.getElementById('audio-status-text');
+      if (!dot || !text) return;
+      if (ready && audioCtx && audioCtx.state === 'running') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        text.textContent = 'សំឡេងបើក • Audio ON';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        text.textContent = 'ចុចបើកសំឡេង • Enable Audio';
+      }
+    }
+
+    function getOctaveMultiplier() {
+      return Math.pow(2, state.octave);
+    }
+
+    // 1. រនាតឯក (Roneat Ek)
+    function playRoneatTone(freq, velocity = 0.88) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const f = freq * getOctaveMultiplier();
+
+      const fundOsc = audioCtx.createOscillator();
+      const overtoneOsc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const overtoneGain = audioCtx.createGain();
+      const env = audioCtx.createGain();
+
+      fundOsc.type = 'triangle';
+      fundOsc.frequency.setValueAtTime(f, now);
+      fundOsc.frequency.exponentialRampToValueAtTime(f * 1.008, now + 0.014);
+      fundOsc.frequency.exponentialRampToValueAtTime(f, now + 0.055);
+
+      overtoneOsc.type = 'sine';
+      overtoneOsc.frequency.setValueAtTime(f * 2.76, now);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(Math.min(f * 3.1, 4200), now);
+      filter.Q.setValueAtTime(2.2, now);
+
+      overtoneGain.gain.setValueAtTime(0.26 * velocity, now);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.72 * velocity, now + 0.006);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + 0.48);
+
+      fundOsc.connect(filter);
+      overtoneOsc.connect(overtoneGain);
+      overtoneGain.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      fundOsc.start(now);
+      overtoneOsc.start(now);
+      fundOsc.stop(now + 0.52);
+      overtoneOsc.stop(now + 0.52);
+
+      pushVisualizerPulse('#D4AF37', 0.85);
+    }
+
+    // 2. ឃឹម (Khim) - accepts direct frequency or MIDI note
+    function playKhimPluck(freqOrMidi, velocity = 0.82, durationSec = 1.05) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const baseHz = freqOrMidi > 140 ? freqOrMidi : midiToFreq(freqOrMidi);
+      const f = baseHz * getOctaveMultiplier();
+
+      const partials = [
+        { mult: 1, amp: 0.52, decay: durationSec, type: 'triangle' },
+        { mult: 2, amp: 0.24, decay: durationSec * 0.68, type: 'sine' },
+        { mult: 3, amp: 0.13, decay: durationSec * 0.4, type: 'sine' },
+      ];
+
+      partials.forEach((p) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = p.type;
+        osc.frequency.setValueAtTime(f * p.mult, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(p.amp * velocity, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0007, now + p.decay);
+
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.04);
+      });
+
+      pushVisualizerPulse('#FBBF24', 0.78);
+    }
+
+    // Play full chord tones harmoniously
+    function playChordVoicing(midiTones = [], velocity = 0.42) {
+      if (!state.chordAccompaniment || !Array.isArray(midiTones) || !midiTones.length) return;
+      midiTones.slice(0, 3).forEach((midi, idx) => {
+        setTimeout(() => {
+          playKhimPluck(midiToFreq(midi), velocity * (idx === 0 ? 0.85 : 0.65), 0.75);
+        }, idx * 24);
+      });
+    }
+
+    // 3. ខ្លុយ (Khloy - Khmer Bamboo Flute)
+    function playKhloyFlute(freq, duration = 0.58, velocity = 0.82) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      // Khloy sits gracefully in upper-middle flute register
+      const f = freq * getOctaveMultiplier() * 1.25;
+
+      const airTone = audioCtx.createOscillator();
+      const harmTone = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const bodyFilter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      airTone.type = 'sine';
+      airTone.frequency.setValueAtTime(f * 0.992, now);
+      airTone.frequency.exponentialRampToValueAtTime(f, now + 0.065);
+
+      harmTone.type = 'triangle';
+      harmTone.frequency.setValueAtTime(f * 2, now);
+
+      // Gentle flute vibrato
+      lfo.frequency.setValueAtTime(5.2, now);
+      lfoGain.gain.setValueAtTime(0.001, now);
+      lfoGain.gain.linearRampToValueAtTime(f * 0.011, now + 0.18);
+      lfoGain.gain.linearRampToValueAtTime(f * 0.004, now + duration);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(airTone.frequency);
+      lfoGain.connect(harmTone.frequency);
+
+      bodyFilter.type = 'lowpass';
+      bodyFilter.frequency.setValueAtTime(Math.min(f * 3.8, 3600), now);
+      bodyFilter.Q.setValueAtTime(1.5, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.11 * velocity, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.62 * velocity, now + 0.055);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      // Subtle breath noise layer
+      const breathLen = Math.floor(audioCtx.sampleRate * Math.min(duration, 0.25));
+      const breathBuf = audioCtx.createBuffer(1, breathLen, audioCtx.sampleRate);
+      const bData = breathBuf.getChannelData(0);
+      for (let i = 0; i < breathLen; i++) {
+        bData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (breathLen * 0.45));
+      }
+      const breathSrc = audioCtx.createBufferSource();
+      breathSrc.buffer = breathBuf;
+      const breathFilter = audioCtx.createBiquadFilter();
+      breathFilter.type = 'bandpass';
+      breathFilter.frequency.setValueAtTime(1600, now);
+      breathFilter.Q.setValueAtTime(1.2, now);
+      const breathGain = audioCtx.createGain();
+      breathGain.gain.setValueAtTime(0.08 * velocity, now);
+      breathGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(duration, 0.25));
+
+      airTone.connect(bodyFilter);
+      harmTone.connect(harmGain);
+      harmGain.connect(bodyFilter);
+      bodyFilter.connect(env);
+      env.connect(masterGain);
+
+      breathSrc.connect(breathFilter);
+      breathFilter.connect(breathGain);
+      breathGain.connect(masterGain);
+
+      airTone.start(now);
+      harmTone.start(now);
+      lfo.start(now);
+      breathSrc.start(now);
+
+      airTone.stop(now + duration + 0.04);
+      harmTone.stop(now + duration + 0.04);
+      lfo.stop(now + duration + 0.04);
+
+      pushVisualizerPulse('#2DD4BF', 0.85);
+    }
+
+    // 4. ទ្រសោ / ទ្រឆេ (Tro Sau & Tro Che)
+    function playTroBowed(freq, variant = 'sau', duration = 0.65, velocity = 0.78) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const f = freq * getOctaveMultiplier() * (variant === 'che' ? 0.75 : 1.0);
+
+      const osc = audioCtx.createOscillator();
+      osc.type = variant === 'che' ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(f * 0.988, now);
+      osc.frequency.linearRampToValueAtTime(f, now + 0.08);
+
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.setValueAtTime(5.3, now);
+      lfoGain.gain.setValueAtTime(0.001, now);
+      lfoGain.gain.linearRampToValueAtTime(f * 0.013, now + 0.2);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(variant === 'che' ? 680 : 950, now);
+      filter.Q.setValueAtTime(2.4, now);
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.52 * velocity, now + 0.09);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + duration + 0.04);
+      lfo.stop(now + duration + 0.04);
+
+      pushVisualizerPulse(variant === 'che' ? '#F43F5E' : '#34D399', 0.8);
+    }
+
+    // 5. ស្គរធំ / ស្គរយោល (Skor Thom & Skor Yol)
+    function playSkorDrum(drumType = 'skor-thom-boom', velocity = 0.9) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const octMult = getOctaveMultiplier();
+
+      const presets = {
+        'skor-thom-boom': { startFreq: 116 * octMult, endFreq: 44 * octMult, decay: 0.85, gain: 0.85, noiseAmt: 0.3, color: '#E11D48' },
+        'skor-thom-rim':  { startFreq: 195 * octMult, endFreq: 86 * octMult, decay: 0.28, gain: 0.65, noiseAmt: 0.4, color: '#FB7185' },
+        'skor-yol-bend':  { startFreq: 145 * octMult, endFreq: 195 * octMult, decay: 0.62, gain: 0.78, noiseAmt: 0.22, color: '#D4AF37' },
+        'skor-yol-deep':  { startFreq: 132 * octMult, endFreq: 58 * octMult, decay: 0.68, gain: 0.75, noiseAmt: 0.25, color: '#14B8A6' },
+        'skor-sampho':    { startFreq: 210 * octMult, endFreq: 112 * octMult, decay: 0.35, gain: 0.7,  noiseAmt: 0.35, color: '#F59E0B' },
+      };
+
+      const cfg = presets[drumType] || presets['skor-thom-boom'];
+
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(cfg.startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(28, cfg.endFreq), now + cfg.decay * 0.75);
+
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(cfg.gain * velocity, now + 0.008);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + cfg.decay);
+
+      osc.connect(env);
+      env.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + cfg.decay + 0.04);
+
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.08);
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(920, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(cfg.noiseAmt * velocity, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noise.start(now);
+
+      pushVisualizerPulse(cfg.color, 0.95);
+    }
+
+    // 6. ឈិង (Chhing)
+    function playChhingCymbal(mode = 'open', velocity = 0.85) {
+      if (!ensureAudioContext()) return;
+      const now = audioCtx.currentTime;
+      const isOpen = mode === 'open';
+      const decay = isOpen ? 1.15 : 0.13;
+      const ratios = [2.756, 4.07, 5.404, 7.12, 8.95];
+      const baseFreq = 980 * (1 + state.octave * 0.08);
+
+      const highpass = audioCtx.createBiquadFilter();
+      highpass.type = 'highpass';
+      highpass.frequency.setValueAtTime(2100, now);
+
+      const cymbalGain = audioCtx.createGain();
+      cymbalGain.gain.setValueAtTime(0.001, now);
+      cymbalGain.gain.linearRampToValueAtTime((isOpen ? 0.44 : 0.38) * velocity, now + 0.004);
+      cymbalGain.gain.exponentialRampToValueAtTime(0.0008, now + decay);
+
+      highpass.connect(cymbalGain);
+      cymbalGain.connect(masterGain);
+
+      ratios.forEach((r, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(baseFreq * r, now);
+        g.gain.setValueAtTime(1 / (idx + 1), now);
+
+        osc.connect(g);
+        g.connect(highpass);
+        osc.start(now);
+        osc.stop(now + decay + 0.03);
+      });
+
+      pushVisualizerPulse(isOpen ? '#FACC15' : '#2DD4BF', 0.72);
+    }
+
+    /* =========================================================================
+       3. PAD TRIGGERS & STUDIO RENDERERS (INCLUDING ខ្លុយ KHLQY)
+       ========================================================================= */
+
+    function triggerPad(instrument, padOrNoteId, sourceElement = null) {
+      ensureAudioContext();
+
+      let displayLabel = '';
+      let subLabel = '';
+
+      if (instrument === 'roneat') {
+        const n = KHMER_SCALE.find((item) => item.id === padOrNoteId);
+        if (!n) return;
+        playRoneatTone(n.freq);
+        displayLabel = `${n.kh} (${n.solfege})`;
+        subLabel = `រនាតឯក • ${n.note}`;
+      } else if (instrument === 'khim') {
+        const n = KHMER_SCALE.find((item) => item.id === padOrNoteId);
+        if (!n) return;
+        playKhimPluck(n.freq);
+        displayLabel = `${n.kh} (${n.solfege})`;
+        subLabel = `ឃឹម • ${n.note}`;
+      } else if (instrument === 'khloy') {
+        const n = KHMER_SCALE.find((item) => item.id === padOrNoteId);
+        if (!n) return;
+        playKhloyFlute(n.freq);
+        displayLabel = `${n.kh} (${n.solfege})`;
+        subLabel = `ខ្លុយ • ${n.note}`;
+      } else if (instrument === 'tro') {
+        let variant = 'sau';
+        let noteId = padOrNoteId;
+        if (padOrNoteId.includes(':')) {
+          [variant, noteId] = padOrNoteId.split(':');
+        }
+        const n = KHMER_SCALE.find((item) => item.id === noteId);
+        if (!n) return;
+        playTroBowed(n.freq, variant);
+        displayLabel = `${n.kh} (${n.solfege})`;
+        subLabel = variant === 'che' ? `ទ្រឆេ • ${n.note}` : `ទ្រសោ • ${n.note}`;
+      } else if (instrument === 'skor') {
+        playSkorDrum(padOrNoteId);
+        const drumNames = {
+          'skor-thom-boom': 'ស្គរធំ • Boom',
+          'skor-thom-rim': 'ស្គរធំ • Rim',
+          'skor-yol-bend': 'ស្គរយោល • Bend',
+          'skor-yol-deep': 'ស្គរយោល • Deep',
+          'skor-sampho': 'សម្ផោ • Sampho'
+        };
+        displayLabel = drumNames[padOrNoteId] || 'ស្គរ • Skor';
+        subLabel = 'Percussion Resonance';
+      } else if (instrument === 'chhing') {
+        const mode = padOrNoteId === 'chhing-muted' ? 'muted' : 'open';
+        playChhingCymbal(mode);
+        displayLabel = mode === 'open' ? 'ឈិង "ឆេង" (Open)' : 'ឈិង "ឈឹង" (Muted)';
+        subLabel = 'Bronze Cymbals';
+      }
+
+      document.getElementById('live-note-display').innerHTML =
+        `<span class="text-royalGoldLight">${displayLabel}</span><span class="text-xs font-normal text-parchment/70">${subLabel}</span>`;
+      document.getElementById('last-hit-badge').textContent = displayLabel;
+
+      const matchingEls = sourceElement
+        ? [sourceElement]
+        : Array.from(document.querySelectorAll(`[data-pad-key="${padOrNoteId}"]`));
+
+      matchingEls.forEach((el) => {
+        el.classList.remove('pad-active');
+        void el.offsetWidth;
+        el.classList.add('pad-active');
+        setTimeout(() => el.classList.remove('pad-active'), 180);
+      });
+
+      if (state.activeSection === 'learn' && state.practiceMode === 'practice') {
+        handleGuidedPracticeInput(padOrNoteId);
+      }
+    }
+
+    function selectInstrument(instKey) {
+      state.activeInstrument = instKey;
+
+      document.querySelectorAll('.inst-tab').forEach((btn) => {
+        const isSelected = btn.id === `inst-tab-${instKey}`;
+        btn.className = isSelected
+          ? 'inst-tab p-3 rounded-2xl text-left transition-all border bg-gradient-to-br from-lacquerCrimson/90 to-templeCard border-royalGold shadow-goldGlow'
+          : 'inst-tab p-3 rounded-2xl text-left transition-all border bg-templeCard/80 border-white/10 hover:border-royalGold/50';
+      });
+
+      const info = INSTRUMENT_META[instKey];
+      document.getElementById('live-note-display').innerHTML =
+        `<span>${info.nameKh} • ${info.nameEn}</span>`;
+      document.getElementById('live-technique-hint').textContent = info.hint;
+
+      renderInstrumentStage();
+    }
+
+    function renderInstrumentStage() {
+      const stage = document.getElementById('instrument-stage');
+      const inst = state.activeInstrument;
+      const labelCls = state.showLabels ? '' : 'hidden';
+
+      if (inst === 'roneat') {
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-royalGoldLight">🪵 រនាតឯក • Roneat Ek Bars</h3>
+              <p class="text-xs sm:text-sm text-parchment/80">ប៉ះ ឬអូសម្រាមដៃលើបន្ទះឈើ • Tap or swipe across bars</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-royalGold/15 text-royalGoldLight border border-royalGold/30">iPad &amp; iPhone Touch</span>
+          </div>
+          <div id="glissando-zone" class="my-auto py-3 px-2 sm:px-6 rounded-2xl bg-gradient-to-b from-[#2b140d] to-[#170a06] border-2 border-royalGold/40 shadow-inner">
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 items-stretch">
+              ${KHMER_SCALE.map((n, idx) => `
+                <button type="button" data-pad-key="${n.id}" data-gliss-inst="roneat" data-gliss-id="${n.id}"
+                  onpointerdown="triggerPad('roneat', '${n.id}', this)"
+                  style="min-height: 118px;"
+                  class="md:min-h-[165px] relative rounded-2xl bg-gradient-to-b ${n.color} p-3 flex flex-col items-center justify-between text-templeNight shadow-lg border border-amber-200/60 transition-transform duration-100 cursor-pointer touch-none">
+                  <div class="w-full flex justify-between px-1 opacity-70">
+                    <span class="w-2 h-2 rounded-full bg-templeNight/60"></span>
+                    <span class="w-2 h-2 rounded-full bg-templeNight/60"></span>
+                  </div>
+                  <div class="text-center ${labelCls}">
+                    <div class="text-lg sm:text-xl font-extrabold leading-tight">${n.kh}</div>
+                    <div class="text-xs sm:text-sm font-bold opacity-90">${n.solfege}</div>
+                    <div class="text-[11px] font-mono opacity-80">${n.note}</div>
+                  </div>
+                  <span class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-md bg-templeNight/20 text-templeNight">
+                    #${idx + 1}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (inst === 'khloy') {
+        // Bamboo flute finger-hole / note pads along a bamboo body
+        stage.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-royalGoldLight">🪈 ខ្លុយ • Khloy (Khmer Bamboo Flute)</h3>
+              <p class="text-xs sm:text-sm text-parchment/80">ប៉ះប្រហោងខ្លុយដើម្បីផ្លុំសំឡេង • Tap bamboo finger-hole pads clearly</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-jadeTeal/35 text-teal-200 border border-teal-400/30">Mohori &amp; Phleng Kar</span>
+          </div>
+          <div id="glissando-zone" class="my-auto p-3 sm:p-6 rounded-3xl bg-gradient-to-r from-[#5c3d1e] via-[#8a5d2e] to-[#4a2f15] border-2 border-royalGold/50 shadow-inner">
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3">
+              ${KHMER_SCALE.map((n, idx) => `
+                <button type="button" data-pad-key="${n.id}" data-gliss-inst="khloy" data-gliss-id="${n.id}"
+                  onpointerdown="triggerPad('khloy', '${n.id}', this)"
+                  class="min-h-[104px] py-4 px-2.5 rounded-2xl bg-templeNight/80 hover:bg-templeNight/95 border border-amber-200/45 flex flex-col items-center justify-center gap-1.5 transition cursor-pointer touch-none">
+                  <span class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-300 to-jadeTeal border-2 border-amber-200/80 flex items-center justify-center text-xs font-mono font-extrabold text-templeNight">
+                    ${idx + 1}
+                  </span>
+                  <div class="text-center ${labelCls}">
+                    <div class="text-base sm:text-lg font-extrabold text-royalGoldLight">${n.kh}</div>
+                    <div class="text-xs text-teal-200 font-semibold">${n.solfege}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (inst === 'khim') {
+        stage.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-royalGoldLight">✨ ឃឹម • Khim (Hammered Dulcimer)</h3>
+              <p class="text-xs text-parchment/70">សំឡេងភ្លឺច្បាស់ដូចខ្សែលោហៈ • Bright metallic dulcimer strings (Keys A–K)</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-royalGold/20 text-royalGoldLight border border-royalGold/40">Mohori Dulcimer</span>
+          </div>
+          <div class="my-auto p-4 sm:p-6 rounded-3xl bg-gradient-to-b from-[#2c1a12] via-[#1c100b] to-[#120907] border-2 border-royalGold/45">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${KHMER_SCALE.map((n) => `
+                <button type="button" data-pad-key="${n.id}"
+                  onpointerdown="triggerPad('khim', '${n.id}', this)"
+                  class="py-4 px-3 rounded-2xl bg-gradient-to-br from-royalGold/25 via-amber-500/15 to-templeCard hover:from-royalGold/40 border border-royalGold/50 flex flex-col items-center justify-center gap-1 shadow-md transition cursor-pointer touch-none">
+                  <span class="w-full h-[2px] bg-gradient-to-r from-transparent via-royalGoldLight to-transparent mb-1 opacity-75"></span>
+                  <div class="text-base font-extrabold text-royalGoldLight ${labelCls}">${n.kh} • ${n.solfege}</div>
+                  <div class="text-[11px] text-parchment/75 ${labelCls}">${n.note}</div>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-royalGold/20 text-royalGoldLight mt-1">${n.key.toUpperCase()}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (inst === 'tro') {
+        stage.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-royalGoldLight">🎻 ទ្រសោ &amp; ទ្រឆេ • Bowed Khmer Fiddles</h3>
+              <p class="text-xs text-parchment/70">ប៉ះខ្សែទ្រសោ ឬទ្រឆេ • Expressive bowed strings with vibrato</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-jadeTeal/30 text-teal-200 border border-teal-400/30">Mohori Strings</span>
+          </div>
+          <div class="space-y-3 my-auto">
+            <div class="p-3 rounded-2xl bg-templeCard/80 border border-royalGold/30">
+              <div class="text-xs font-bold text-royalGoldLight mb-2 ${labelCls}">ទ្រសោ • Tro Sau</div>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                ${KHMER_SCALE.map((n) => `
+                  <button type="button" data-pad-key="sau:${n.id}"
+                    onpointerdown="triggerPad('tro', 'sau:${n.id}', this)"
+                    class="py-3 px-2 rounded-xl bg-gradient-to-b from-jadeTeal/80 to-[#0a3638] hover:brightness-115 border border-teal-300/40 text-center transition cursor-pointer touch-none">
+                    <div class="text-sm font-extrabold text-white ${labelCls}">${n.kh}</div>
+                    <div class="text-[11px] text-teal-200 ${labelCls}">${n.solfege}</div>
+                    <div class="text-[10px] font-mono text-parchment/70 mt-0.5">${n.key.toUpperCase()}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-templeCard/80 border border-rose-400/30">
+              <div class="text-xs font-bold text-rose-200 mb-2 ${labelCls}">ទ្រឆេ • Tro Che</div>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                ${KHMER_SCALE.map((n) => `
+                  <button type="button" data-pad-key="che:${n.id}"
+                    onpointerdown="triggerPad('tro', 'che:${n.id}', this)"
+                    class="py-3 px-2 rounded-xl bg-gradient-to-b from-lacquerCrimson to-[#3d0a12] hover:brightness-115 border border-rose-300/40 text-center transition cursor-pointer touch-none">
+                    <div class="text-sm font-extrabold text-parchment ${labelCls}">${n.kh}</div>
+                    <div class="text-[11px] text-rose-200 ${labelCls}">${n.solfege}</div>
+                    <div class="text-[10px] font-mono text-parchment/70 mt-0.5">${n.key.toUpperCase()}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (inst === 'skor') {
+        stage.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-royalGoldLight">🥁 ស្គរធំ &amp; ស្គរយោល • Skor Thom &amp; Skor Yol</h3>
+              <p class="text-xs text-parchment/70">វាយស្បែកស្គរ • Tap drum heads (Keys 1–5)</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-lacquerCrimson/50 text-rose-200 border border-rose-400/30">Deep Percussion</span>
+          </div>
+          <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <button type="button" data-pad-key="skor-thom-boom"
+              onpointerdown="triggerPad('skor', 'skor-thom-boom', this)"
+              class="h-52 rounded-3xl bg-gradient-to-br from-lacquerCrimson via-[#5c101b] to-templeNight border-2 border-royalGold/50 p-5 flex flex-col items-center justify-center gap-2 shadow-xl cursor-pointer touch-none">
+              <div class="w-28 h-28 rounded-full bg-gradient-to-br from-parchment via-amber-100 to-amber-300 border-4 border-royalGold flex flex-col items-center justify-center text-templeNight">
+                <span class="text-lg font-extrabold">ស្គរធំ</span>
+                <span class="text-xs font-bold">BOOM</span>
+              </div>
+              <span class="text-xs font-semibold text-royalGoldLight ${labelCls}">Skor Thom Deep Bass • [1]</span>
+            </button>
+
+            <button type="button" data-pad-key="skor-yol-bend"
+              onpointerdown="triggerPad('skor', 'skor-yol-bend', this)"
+              class="h-52 rounded-3xl bg-gradient-to-br from-jadeTeal/80 via-[#0e4244] to-templeNight border-2 border-teal-300/50 p-5 flex flex-col items-center justify-center gap-2 shadow-xl cursor-pointer touch-none">
+              <div class="w-28 h-28 rounded-full bg-gradient-to-br from-teal-100 via-amber-100 to-royalGold border-4 border-teal-300 flex flex-col items-center justify-center text-templeNight">
+                <span class="text-lg font-extrabold">ស្គរយោល</span>
+                <span class="text-xs font-bold">PITCH BEND ↗</span>
+              </div>
+              <span class="text-xs font-semibold text-teal-200 ${labelCls}">Skor Yol Rising Skin • [2]</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-2.5 h-full">
+              <button type="button" data-pad-key="skor-thom-rim"
+                onpointerdown="triggerPad('skor', 'skor-thom-rim', this)"
+                class="py-3.5 px-4 rounded-2xl bg-templeCard hover:bg-lacquerCrimson/50 border border-royalGold/35 flex items-center justify-between text-left transition cursor-pointer touch-none">
+                <div>
+                  <div class="font-bold text-sm text-royalGoldLight ${labelCls}">គែមស្គរធំ • Rim Snap</div>
+                  <div class="text-xs text-parchment/70">Crisp edge strike</div>
+                </div>
+                <span class="text-xs font-mono px-2 py-1 rounded bg-white/10">[3]</span>
+              </button>
+
+              <button type="button" data-pad-key="skor-yol-deep"
+                onpointerdown="triggerPad('skor', 'skor-yol-deep', this)"
+                class="py-3.5 px-4 rounded-2xl bg-templeCard hover:bg-jadeTeal/40 border border-teal-400/35 flex items-center justify-between text-left transition cursor-pointer touch-none">
+                <div>
+                  <div class="font-bold text-sm text-teal-200 ${labelCls}">ស្គរយោលទាប • Low Skin</div>
+                  <div class="text-xs text-parchment/70">Warm resonant drop</div>
+                </div>
+                <span class="text-xs font-mono px-2 py-1 rounded bg-white/10">[4]</span>
+              </button>
+
+              <button type="button" data-pad-key="skor-sampho"
+                onpointerdown="triggerPad('skor', 'skor-sampho', this)"
+                class="py-3.5 px-4 rounded-2xl bg-templeCard hover:bg-amber-900/50 border border-amber-400/35 flex items-center justify-between text-left transition cursor-pointer touch-none">
+                <div>
+                  <div class="font-bold text-sm text-amber-200 ${labelCls}">សម្ផោ • Sampho Accent</div>
+                  <div class="text-xs text-parchment/70">Pin Peat rhythmic fill</div>
+                </div>
+                <span class="text-xs font-mono px-2 py-1 rounded bg-white/10">[5]</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (inst === 'chhing') {
+        stage.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-royalGoldLight">🔔 ឈិង • Chhing (Bronze Finger Cymbals)</h3>
+              <p class="text-xs text-parchment/70">ហាត់វាយ "ឆេង" (សំឡេងបើក) និង "ឈឹង" (សំឡេងបិទ) • Open ring &amp; muted strike</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-jadeTeal/30 text-teal-200 border border-teal-400/30">Rhythm &amp; Meter</span>
+          </div>
+          <div class="my-auto grid grid-cols-1 sm:grid-cols-2 gap-5 py-2">
+            <button type="button" data-pad-key="chhing-open"
+              onpointerdown="triggerPad('chhing', 'chhing-open', this)"
+              class="h-52 rounded-3xl bg-gradient-to-br from-amber-300/25 via-royalGold/20 to-templeCard hover:from-amber-300/40 border-2 border-royalGold p-6 flex flex-col items-center justify-center gap-3 shadow-goldGlow transition cursor-pointer touch-none">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-200 via-royalGold to-amber-700 border-4 border-amber-100/70 flex items-center justify-center text-templeNight font-extrabold text-xl shadow-lg">
+                ឆេង
+              </div>
+              <div class="text-center ${labelCls}">
+                <div class="text-base font-extrabold text-royalGoldLight">ឈិងបើក • "Chhing" (Open Ring)</div>
+                <div class="text-xs text-parchment/75">Long shimmering bronze sustain • Key [Q]</div>
+              </div>
+            </button>
+
+            <button type="button" data-pad-key="chhing-muted"
+              onpointerdown="triggerPad('chhing', 'chhing-muted', this)"
+              class="h-52 rounded-3xl bg-gradient-to-br from-teal-400/25 via-jadeTeal/25 to-templeCard hover:from-teal-400/40 border-2 border-teal-300 p-6 flex flex-col items-center justify-center gap-3 shadow-jadeGlow transition cursor-pointer touch-none">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-teal-200 via-jadeLight to-jadeTeal border-4 border-teal-100/70 flex items-center justify-center text-templeNight font-extrabold text-xl shadow-lg">
+                ឈឹង
+              </div>
+              <div class="text-center ${labelCls}">
+                <div class="text-base font-extrabold text-teal-200">ឈិងបិទ • "Chhung" (Muted)</div>
+                <div class="text-xs text-parchment/75">Crisp damped stop • Key [E]</div>
+              </div>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       4. 20 SONGS CATALOG, MULTI-TRACK MIXER & GUIDED PLAYBACK
+       ========================================================================= */
+
+    function initSongsUI() {
+      renderTrackMixer();
+      filterSongsCatalog();
+      renderLearningPadStrip();
+      renderActiveSong();
+    }
+
+    function renderTrackMixer() {
+      const mixer = document.getElementById('track-mixer-grid');
+      const order = ['roneat', 'khim', 'khloy', 'tro', 'skor', 'chhing'];
+
+      mixer.innerHTML = order.map((k) => {
+        const meta = INSTRUMENT_META[k];
+        const enabled = Boolean(state.trackEnabled[k]);
+        return `
+          <button type="button" id="track-toggle-${k}" onclick="toggleTrackEnabled('${k}')"
+            class="p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 ${
+              enabled
+                ? 'bg-gradient-to-br from-jadeTeal/45 to-templeCard border-teal-300/70 text-parchment shadow'
+                : 'bg-templeCard/50 border-white/10 text-parchment/50'
+            }">
+            <div>
+              <div class="text-xs font-extrabold ${enabled ? 'text-teal-200' : ''}">${meta.nameKh}</div>
+              <div class="text-[10px] opacity-80">${meta.shortKh}</div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              enabled ? 'bg-teal-300 text-templeNight' : 'bg-white/10 text-parchment/60'
+            }">
+              ${enabled ? 'ON' : 'OFF'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleTrackEnabled(instKey) {
+      state.trackEnabled[instKey] = !state.trackEnabled[instKey];
+      renderTrackMixer();
+    }
+
+    function setAllTracksEnabled(val) {
+      Object.keys(state.trackEnabled).forEach((k) => {
+        state.trackEnabled[k] = val;
+      });
+      renderTrackMixer();
+    }
+
+    function soloSingleTrack(instKey) {
+      Object.keys(state.trackEnabled).forEach((k) => {
+        state.trackEnabled[k] = k === instKey;
+      });
+      renderTrackMixer();
+      showBanner(`ស្តាប់តែ ${INSTRUMENT_META[instKey].nameKh} • Solo ${INSTRUMENT_META[instKey].nameEn}`);
+    }
+
+    function filterSongsCatalog() {
+      const q = (document.getElementById('song-search-input')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('song-category-filter')?.value || 'all';
+      state.searchQuery = q;
+      state.categoryFilter = cat;
+
+      const filtered = KHMER_SONGS_20.filter((s) => {
+        const matchesCat = cat === 'all' || s.category === cat;
+        const chordText = `${s.chordSummary} ${s.steps.map((st) => `${st.chord} ${st.chordKh}`).join(' ')}`.toLowerCase();
+        const matchesQuery =
+          !q ||
+          s.titleKh.toLowerCase().includes(q) ||
+          s.titleEn.toLowerCase().includes(q) ||
+          chordText.includes(q) ||
+          String(s.num).includes(q) ||
+          s.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById('song-catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-parchment/65">រកមិនឃើញបទភ្លេង ឬអាក័រ • No matching song or chord found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((song) => {
+        const active = song.id === state.activeSongId;
+        return `
+          <button type="button" id="song-card-${song.id}" onclick="selectSong('${song.id}')"
+            class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between gap-1 ${
+              active
+                ? 'bg-gradient-to-br from-royalGold/30 via-lacquerCrimson/40 to-templeCard border-royalGold shadow-goldGlow'
+                : 'bg-templeCard/75 border-white/10 hover:border-royalGold/45'
+            }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-mono font-bold ${active ? 'text-royalGoldLight' : 'text-royalGold/80'}">#${String(song.num).padStart(2, '0')}</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-royalGold/15 text-royalGoldLight">${song.chordSummary}</span>
+            </div>
+            <div class="font-extrabold text-xs sm:text-sm ${active ? 'text-royalGoldLight' : 'text-parchment'} truncate">${song.titleKh}</div>
+            <div class="text-[11px] text-parchment/70 truncate">${song.titleEn}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSong(songId) {
+      stopSongPlayback();
+      state.activeSongId = songId;
+      state.songStepIndex = 0;
+      filterSongsCatalog();
+      renderActiveSong();
+    }
+
+    function playSelectedTracksForStep(step) {
+      if (!step) return;
+      const noteFreq = step.freq || (KHMER_SCALE.find((n) => n.id === step.noteId)?.freq || 261.63);
+      const activeNames = [];
+
+      if (state.trackEnabled.roneat) {
+        playRoneatTone(noteFreq, 0.85);
+        activeNames.push('រនាត');
+      }
+      if (state.trackEnabled.khim) {
+        playKhimPluck(noteFreq, 0.72);
+        activeNames.push('ឃឹម');
+      }
+      if (state.trackEnabled.khloy) {
+        playKhloyFlute(noteFreq, 0.52, 0.78);
+        activeNames.push('ខ្លុយ');
+      }
+      if (state.trackEnabled.tro) {
+        playTroBowed(noteFreq, 'sau', 0.55, 0.72);
+        activeNames.push('ទ្រសោ');
+      }
+
+      if (state.trackEnabled.skor && step.skor) {
+        playSkorDrum(step.skor, 0.85);
+        activeNames.push('ស្គរ');
+      }
+
+      if (state.trackEnabled.chhing && step.chhing) {
+        playChhingCymbal(step.chhing, 0.8);
+        activeNames.push('ឈិង');
+      }
+
+      if (state.chordAccompaniment && step.chordTones) {
+        playChordVoicing(step.chordTones, 0.36);
+      }
+
+      const tag = activeNames.length ? activeNames.join(' + ') : 'Muted';
+      document.getElementById('last-hit-badge').textContent = `${step.label} (${step.chord}) • [${tag}]`;
+    }
+
+    function renderLearningPadStrip() {
+      const strip = document.getElementById('learning-pad-strip');
+      strip.innerHTML = KHMER_SCALE.map((n) => `
+        <button type="button" data-learn-note="${n.id}"
+          onpointerdown="triggerPad(state.practiceInstrument, '${n.id}', this)"
+          class="learn-pad py-3.5 px-2 rounded-2xl bg-gradient-to-b ${n.color} text-templeNight font-extrabold flex flex-col items-center justify-center shadow border border-amber-200/50 transition cursor-pointer touch-none">
+          <span class="text-base">${n.kh}</span>
+          <span class="text-xs opacity-85">${n.solfege}</span>
+          <span class="text-[10px] font-mono mt-0.5 px-1.5 py-0.5 rounded bg-black/15">${n.key.toUpperCase()}</span>
+        </button>
+      `).join('');
+      highlightGuidedTargetPad();
+    }
+
+    function highlightGuidedTargetPad() {
+      document.querySelectorAll('.learn-pad').forEach((el) => el.classList.remove('target-note-glow'));
+      if (state.practiceMode === 'practice') {
+        const song = getActiveSong();
+        const currentStep = song.steps[state.songStepIndex];
+        if (currentStep) {
+          const targetEl = document.querySelector(`.learn-pad[data-learn-note="${currentStep.noteId}"]`);
+          if (targetEl) targetEl.classList.add('target-note-glow');
+        }
+      }
+    }
+
+    function setPracticeMode(mode) {
+      state.practiceMode = mode;
+      stopSongPlayback();
+
+      const listenBtn = document.getElementById('mode-listen');
+      const practiceBtn = document.getElementById('mode-practice');
+      const label = document.getElementById('guided-status-label');
+
+      if (mode === 'listen') {
+        listenBtn.className = 'practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-royalGold text-templeNight';
+        practiceBtn.className = 'practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-parchment/80 hover:text-white';
+        label.textContent = 'Mode: Listen & Watch — Active selected instrument tracks play in sequence';
+      } else {
+        practiceBtn.className = 'practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-400 text-templeNight';
+        listenBtn.className = 'practice-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-parchment/80 hover:text-white';
+        label.textContent = 'Mode: Guided Play — Tap the glowing note pad to advance each step!';
+      }
+
+      renderActiveSong();
+    }
+
+    function handleGuidedPracticeInput(noteId) {
+      const song = getActiveSong();
+      const expected = song.steps[state.songStepIndex];
+      if (!expected) return;
+
+      if (noteId === expected.noteId) {
+        state.practiceHits += 1;
+        document.getElementById('practice-score-badge').textContent =
+          `ពិន្ទុត្រឹមត្រូវ • Hits: ${state.practiceHits}`;
+
+        if (state.songStepIndex < song.steps.length - 1) {
+          state.songStepIndex += 1;
+        } else {
+          showBanner('អបអរសាទរ! អ្នកបានលេងចប់ឃ្លាបទភ្លេងហើយ • Song phrase completed!');
+          state.songStepIndex = state.loopSong ? 0 : song.steps.length - 1;
+        }
+        renderActiveSong();
+      }
+    }
+
+    function toggleSongPlayback() {
+      if (state.isPlayingSong) stopSongPlayback();
+      else startSongPlayback();
+    }
+
+    async function startSongPlayback() {
+      await ensureAudioContext();
+      if (state.practiceMode === 'practice') {
+        setPracticeMode('listen');
+      }
+
+      state.isPlayingSong = true;
+      const playBtn = document.getElementById('play-song-btn');
+      playBtn.textContent = '⏸ ផ្អាក • Pause';
+      playBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-500 to-royalGold text-templeNight shadow transition';
+
+      const stepMs = Math.max(170, Math.round((60 / state.songTempo) * 500));
+
+      const tick = () => {
+        if (!state.isPlayingSong) return;
+        const song = getActiveSong();
+        const step = song.steps[state.songStepIndex];
+
+        renderActiveSong();
+        playSelectedTracksForStep(step);
+
+        if (state.songStepIndex < song.steps.length - 1) {
+          state.songStepIndex += 1;
+          songTimerId = setTimeout(tick, stepMs);
+        } else if (state.loopSong) {
+          state.songStepIndex = 0;
+          songTimerId = setTimeout(tick, stepMs);
+        } else {
+          stopSongPlayback();
+        }
+      };
+
+      tick();
+    }
+
+    function stopSongPlayback() {
+      state.isPlayingSong = false;
+      if (songTimerId) {
+        clearTimeout(songTimerId);
+        songTimerId = null;
+      }
+      const playBtn = document.getElementById('play-song-btn');
+      if (playBtn) {
+        playBtn.textContent = '▶ ចាក់បទ • Play';
+        playBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-jadeLight to-jadeTeal text-white shadow-jadeGlow hover:brightness-110 transition';
+      }
+    }
+
+    function stepSongNote(delta) {
+      stopSongPlayback();
+      const song = getActiveSong();
+      state.songStepIndex = (state.songStepIndex + delta + song.steps.length) % song.steps.length;
+      renderActiveSong();
+      playSelectedTracksForStep(song.steps[state.songStepIndex]);
+    }
+
+    function resetSongProgress() {
+      stopSongPlayback();
+      state.songStepIndex = 0;
+      renderActiveSong();
+    }
+
+    function updateTempo(val) {
+      state.songTempo = Number(val);
+      document.getElementById('tempo-display').textContent = `${state.songTempo} BPM`;
+      if (state.isPlayingSong) {
+        stopSongPlayback();
+        startSongPlayback();
+      }
+    }
+
+    function toggleLoopSong() {
+      state.loopSong = !state.loopSong;
+      const btn = document.getElementById('loop-song-btn');
+      btn.textContent = `🔁 Loop: ${state.loopSong ? 'ON' : 'OFF'}`;
+      btn.className = state.loopSong
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-royalGold/20 text-royalGoldLight border border-royalGold/40 transition'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-parchment/60 border border-white/15 transition';
+    }
+
+    /* =========================================================================
+       5. CULTURAL GUIDE CARDS & WAVEFORM VISUALIZER
+       ========================================================================= */
+
+    function renderCulturalGuideCards() {
+      const grid = document.getElementById('instrument-cards-grid');
+      const keys = ['roneat', 'khim', 'khloy', 'tro', 'skor', 'chhing'];
+
+      grid.innerHTML = keys.map((key) => {
+        const item = INSTRUMENT_META[key];
+        return `
+          <div class="rounded-2xl bg-templeCard/90 border border-royalGold/25 p-4 flex flex-col justify-between gap-3 hover:border-royalGold/60 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-extrabold text-royalGoldLight">${item.nameKh} • ${item.nameEn}</h4>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-lacquerCrimson/60 text-parchment font-semibold">${item.ensemble.split(' ')[0]}</span>
+              </div>
+              <div class="text-xs text-teal-300 font-semibold">${item.category}</div>
+              <p class="text-xs text-parchment/85 leading-relaxed">${item.desc}</p>
+              <div class="p-2.5 rounded-xl bg-templeNight/80 border border-white/10 text-xs text-parchment/80">
+                <span class="text-royalGold font-bold">របៀបប្រគំ • Technique:</span> ${item.technique}
+              </div>
+            </div>
+            <button type="button" onclick="switchSection('studio'); selectInstrument('${key}');"
+              class="w-full py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-royalGold/85 to-amber-500/85 hover:brightness-110 text-templeNight transition">
+              សាកល្បងលេង ${item.nameKh} • Try in Studio →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pushVisualizerPulse(color, intensity) {
+      state.recentPulses.push({ color, intensity, born: performance.now() });
+      if (state.recentPulses.length > 24) state.recentPulses.shift();
+    }
+
+    function resizeWaveCanvas() {
+      const canvas = document.getElementById('wave-canvas');
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(100, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(60, Math.floor(rect.height * dpr));
+    }
+
+    function renderWaveformLoop(now) {
+      const canvas = document.getElementById('wave-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        state.recentPulses = state.recentPulses.filter((p) => now - p.born < 650);
+        state.recentPulses.forEach((p) => {
+          const age = (now - p.born) / 650;
+          const alpha = Math.max(0, 1 - age);
+          const radius = 14 + age * (h * 0.48);
+          ctx.save();
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = alpha * 0.65;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(w * 0.14, h / 2, radius, -Math.PI * 0.45, Math.PI * 0.45);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        if (analyser && audioCtx && audioCtx.state === 'running') {
+          const bufferLength = analyser.frequencyBinCount;
+          const timeData = new Uint8Array(bufferLength);
+          analyser.getByteTimeDomainData(timeData);
+
+          ctx.save();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#F4D878';
+          ctx.beginPath();
+
+          const sliceWidth = w / bufferLength;
+          let x = 0;
+          for (let i = 0; i < bufferLength; i++) {
+            const v = (timeData[i] - 128) / 128;
+            const y = h / 2 + v * (h * 0.42);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            x += sliceWidth;
+          }
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(45, 212, 191, 0.45)';
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 6) {
+            const norm = x / w;
+            const y = h / 2 + Math.sin(norm * Math.PI * 4 + now * 0.0025) * (h * 0.08);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(renderWaveformLoop);
+    }
+
+    /* =========================================================================
+       6. NAVIGATION, CONTROLS, KEYBOARD & INITIALIZATION
+       ========================================================================= */
+
+    function switchSection(sectionKey) {
+      state.activeSection = sectionKey;
+      if (sectionKey !== 'learn') stopSongPlayback();
+
+      ['studio', 'learn', 'guide'].forEach((sec) => {
+        const el = document.getElementById(`section-${sec}`);
+        if (el) el.classList.toggle('hidden', sec !== sectionKey);
+
+        const navBtn = document.getElementById(`nav-${sec}`);
+        if (navBtn) {
+          navBtn.className = sec === sectionKey
+            ? 'nav-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-royalGold to-amber-500 text-templeNight shadow'
+            : 'nav-btn flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-parchment/85 hover:text-royalGoldLight hover:bg-white/5 transition-all';
+        }
+      });
+
+      if (sectionKey === 'studio') resizeWaveCanvas();
+      else if (sectionKey === 'learn') renderActiveSong();
+    }
+
+    function updateOctave(val) {
+      state.octave = Number(val);
+    }
+
+    function updateMasterVolume(val) {
+      const pct = Number(val);
+      state.masterVolume = pct / 100;
+      document.getElementById('volume-label').textContent = `${pct}%`;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(state.masterVolume, audioCtx.currentTime, 0.02);
+      }
+    }
+
+    function toggleLabels() {
+      state.showLabels = !state.showLabels;
+      const btn = document.getElementById('toggle-labels-btn');
+      btn.textContent = state.showLabels ? '🏷️ ស្លាកសំឡេង: បើក' : '🏷️ ស្លាកសំឡេង: បិទ';
+      renderInstrumentStage();
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById('message-banner');
+      document.getElementById('message-banner-text').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._hideTimer);
+      banner._hideTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+    }
+
+    function hideBanner() {
+      document.getElementById('message-banner').classList.add('hidden');
+    }
+
+    const heldKeys = new Set();
+    let lastGlissPadId = null;
+
+    // Enable smooth finger-slide glissando across melodic pads on iPad & iPhone
+    window.addEventListener('pointermove', (e) => {
+      if (e.buttons === 0 && e.pointerType === 'mouse') return;
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const glissBtn = target ? target.closest('[data-gliss-id]') : null;
+      if (!glissBtn) {
+        lastGlissPadId = null;
+        return;
+      }
+      const gInst = glissBtn.getAttribute('data-gliss-inst');
+      const gId = glissBtn.getAttribute('data-gliss-id');
+      if (gInst && gId && gId !== lastGlissPadId) {
+        lastGlissPadId = gId;
+        triggerPad(gInst, gId, glissBtn);
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      lastGlissPadId = null;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const key = e.key.toLowerCase();
+      if (heldKeys.has(key)) return;
+      heldKeys.add(key);
+
+      const scaleMatch = KHMER_SCALE.find((n) => n.key === key);
+      if (scaleMatch) {
+        if (state.activeSection === 'learn') {
+          triggerPad(state.practiceInstrument, scaleMatch.id);
+        } else if (['roneat', 'khim', 'khloy', 'tro'].includes(state.activeInstrument)) {
+          triggerPad(state.activeInstrument, scaleMatch.id);
+        }
+        return;
+      }
+
+      const drumKeys = {
+        '1': 'skor-thom-boom',
+        '2': 'skor-yol-bend',
+        '3': 'skor-thom-rim',
+        '4': 'skor-yol-deep',
+        '5': 'skor-sampho',
+      };
+      if (drumKeys[key]) {
+        triggerPad('skor', drumKeys[key]);
+        return;
+      }
+
+      if (key === 'q') triggerPad('chhing', 'chhing-open');
+      if (key === 'e') triggerPad('chhing', 'chhing-muted');
+    });
+
+    window.addEventListener('keyup', (e) => {
+      heldKeys.delete(e.key.toLowerCase());
+    });
+
+    window.addEventListener('resize', () => {
+      resizeWaveCanvas();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInstrumentStage();
+      initSongsUI();
+      renderCulturalGuideCards();
+      resizeWaveCanvas();
+      requestAnimationFrame(renderWaveformLoop);
+    });
+  </script>
+</body>
+</html>
